@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Privacy"
+  description="How agenticalternatives.to handles your data: no cookies, no analytics trackers, no ads, and no accounts. Hosted on Cloudflare Pages."
+  crumbs={[{ name: 'Home', url: '/' }, { name: 'Privacy', url: '/privacy/' }]}
+>
+  <section class="wrap" style="padding-top:8px;padding-bottom:96px;max-width:760px">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Privacy</span></nav>
+    <h1 class="h1 sm">Privacy</h1>
+    <p class="lede">The short version: this site doesn't set cookies, doesn't run analytics or ad trackers, and has no accounts or sign-up forms.</p>
+    <h2 class="h2" style="font-size:22px;margin-top:40px">What happens when you visit</h2>
+    <p>The site is a set of static pages hosted on Cloudflare Pages. Like any web host, Cloudflare processes basic request details (such as your IP address and browser type) to deliver pages and protect the site from abuse. That's covered by <a href="https://www.cloudflare.com/privacypolicy/" class="link-accent" rel="noopener">Cloudflare's privacy policy</a>.</p>
+    <p>All fonts, images and scripts load from this site, not from third parties. The search box and platform filter run in your browser; nothing you type is stored.</p>
+    <h2 class="h2" style="font-size:22px;margin-top:40px">Links to other sites</h2>
+    <p>App pages link to each project's website, GitHub page and the reviews we summarise. Those sites have their own privacy policies.</p>
+    <h2 class="h2" style="font-size:22px;margin-top:40px">Changes</h2>
+    <p>If we add anything that changes this (for example, privacy-friendly visitor counts), we'll update this page first.</p>
+  </section>
+</Base>

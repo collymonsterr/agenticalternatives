@@ -29,7 +29,7 @@ const jsonld = [{
   url: new URL(a.url, SITE.url).href,
   description: a.tagline || a.summary || `A free, open-source alternative to ${paidNames}.`,
   applicationCategory: mainPaid?.section === 'Video editing' ? 'MultimediaApplication' : mainPaid?.section === 'Photo and design' ? 'DesignApplication' : 'BusinessApplication',
-  ...(os && { operatingSystem: os }),
+  ...((os || a.platformLabel) && { operatingSystem: os || a.platformLabel }),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   ...(a.licence && a.licence !== 'Unclear' && { license: a.licence }),
   ...(a.shot && { screenshot: new URL(a.shot, SITE.url).href, image: new URL(a.shot, SITE.url).href }),
@@ -94,14 +94,14 @@ const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
       </figure>
       {a.gallery.length > 0 && (
         <div class="gallery-wrap">
-        <div class="gallery" role="list" aria-label={`More ${a.name} screenshots`}>
+        <ul class="gallery" aria-label={`More ${a.name} screenshots`}>
           {a.gallery.map((g) => (
-            <figure role="listitem">
+            <li><figure>
               <a href={g.src} target="_blank" rel="noopener"><img src={g.small} alt={g.caption || `${a.name} screenshot`} width="800" height="500" loading="lazy" decoding="async" /></a>
               <figcaption class="mono">{g.caption}{g.credit && <span class="faint"> · {g.credit}</span>}</figcaption>
-            </figure>
+            </figure></li>
           ))}
-        </div>
+        </ul>
         <button type="button" class="gallery-btn prev" aria-label="Previous screenshots" hidden>←</button>
         <button type="button" class="gallery-btn next" aria-label="More screenshots" hidden>→</button>
         </div>
@@ -161,7 +161,7 @@ const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
           {quotes.map((r) => (
             <figure class="quote">
               <blockquote>“{r.quote}”</blockquote>
-              <figcaption class="mono muted" style="margin-top:12px">{r.label}{r.url && <> · <a href={r.url} rel="nofollow noopener" class="accent">Read it</a></>}</figcaption>
+              <figcaption class="mono muted" style="margin-top:12px">{r.label}{r.url && <> · <a href={r.url} rel="nofollow noopener" class="accent u">Read it</a></>}</figcaption>
             </figure>
           ))}
         </div>

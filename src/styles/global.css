@@ -33,6 +33,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .muted { color: var(--ink-3); }
 .faint { color: var(--ink-4); }
 .accent { color: var(--accent); }
+a.u { text-decoration: underline; text-underline-offset: 2px; }
 .wide { font-stretch: 125%; }
 .semi { font-stretch: 112%; }
 .eyebrow { margin: 0 0 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -209,8 +210,9 @@ table.glance td.num { font-family: var(--mono); font-size: 13px; white-space: no
 .sources { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; }
 .sources a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 .sources a:hover { color: var(--ink); }
-.gallery { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 20px; padding-bottom: 10px; }
-.gallery figure { flex: 0 0 min(380px, 78%); margin: 0; scroll-snap-align: start; }
+.gallery { list-style: none; padding-left: 0; margin-left: 0; margin-right: 0; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 20px; padding-bottom: 10px; }
+.gallery > li { flex: 0 0 min(380px, 78%); margin: 0; padding: 0; scroll-snap-align: start; }
+.gallery figure { margin: 0; }
 .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-subtle); }
 .gallery a:hover img { border-color: var(--ink); }
 .gallery figcaption { margin-top: 8px; font-size: 12px; line-height: 17px; color: var(--ink-2); }

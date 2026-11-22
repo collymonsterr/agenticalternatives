@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE, SECTIONS, NAV, sectionSlug } from '../lib/site';
 import { ogImageFor } from '../lib/og';
+import archivoFont from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import { PREVIEW, visibleApps, DATA_DATE, fmtDate, paidWithPages, sectionsWithPaid } from '../lib/data';
 
 interface Crumb { name: string; url: string }
@@ -15,6 +16,7 @@ interface Props {
   current?: string;
 }
 const { title, description, noindex = false, jsonld = [], crumbs, ogImage, current } = Astro.props;
+const is404 = /^\/404(\.html|\/)?$/.test(Astro.url.pathname);
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const robots = PREVIEW || noindex ? 'noindex, follow' : 'index, follow';
 const crumbLd = crumbs?.length
@@ -39,13 +41,13 @@ const popular = paidWithPages.slice().sort((a, b) => b.apps.length - a.apps.leng
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {!is404 && <link rel="canonical" href={canonical} />}
   <meta name="robots" content={robots} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
+  {!is404 && <meta property="og:url" content={canonical} />}
   {og && <meta property="og:image" content={og} />}
   {og && ogCard && <meta property="og:image:type" content="image/jpeg" />}
   {og && ogCard && <meta property="og:image:width" content="1200" />}
@@ -55,7 +57,10 @@ const popular = paidWithPages.slice().sort((a, b) => b.apps.length - a.apps.leng
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   {og && <meta name="twitter:image" content={og} />}
+  <link rel="preload" href={archivoFont} as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="alternate" type="application/json" href="/data/apps.json" title="All apps (JSON)" />
   {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
 </head>
@@ -117,7 +122,7 @@ const popular = paidWithPages.slice().sort((a, b) => b.apps.length - a.apps.leng
         </div>
         <div>
           <p class="mono faint" style="margin:0 0 12px">Site</p>
-          <p class="links"><a href="/story/">The story</a><br /><a href="/alternatives/">All paid apps, A–Z</a><br /><a href="/rejected/">Apps we didn't list</a><br /><a href={SITE.suggestUrl}>Suggest an app</a></p>
+          <p class="links"><a href="/story/">The story</a><br /><a href="/alternatives/">All paid apps, A–Z</a><br /><a href="/rejected/">Apps we didn't list</a><br /><a href={SITE.suggestUrl}>Suggest an app</a><br /><a href="/privacy/">Privacy</a></p>
         </div>
         <div>
           <p class="mono faint" style="margin:0 0 12px">Data</p>

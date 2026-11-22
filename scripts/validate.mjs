@@ -44,7 +44,7 @@ if (process.argv.includes('--dist')) {
     const html = readFileSync(f, 'utf8');
     const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
     for (const re of BANNED) if (re.test(text)) errors.push(`${f}: contains ${re}`);
-    if (!/<link rel="canonical"/.test(html)) errors.push(`${f}: no canonical`);
+    if (!f.endsWith("404.html") && !/<link rel="canonical"/.test(html)) errors.push(`${f}: no canonical`);
     if ((html.match(/<h1[\s>]/g) || []).length !== 1 && !f.endsWith('404.html')) errors.push(`${f}: should have exactly one h1`);
     for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       try { JSON.parse(m[1]); } catch { errors.push(`${f}: invalid JSON-LD`); }
