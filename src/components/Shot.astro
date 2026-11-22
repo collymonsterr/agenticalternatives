@@ -20,5 +20,8 @@ const text = alt ?? (app.shotKind === 'banner' ? `${app.name} project banner` : 
     style={style}
   />
 ) : (
-  <span class="pending mono">Screenshot pending</span>
+  <span class="pending" role="img" aria-label={`${app.name}: no screenshot yet`}>
+    <span class="pending-name">{app.name}</span>
+    {app.platforms.length > 0 && <span class="pending-meta mono">{app.platforms.join(' · ')}</span>}
+  </span>
 )}

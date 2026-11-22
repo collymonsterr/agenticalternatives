@@ -20,11 +20,15 @@ const section = SECTIONS.find((s) => s.name === p.section);
 const year = p.lastmod.slice(0, 4);
 const catUrl = `/category/${p.sectionSlug}/`;
 
+const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const shortAnswer =
   `${n} free, open-source ${n === 1 ? 'app replaces' : 'apps replace'} ${p.name}. ` +
-  (top ? `${top.name} is the best place to start${top.rating ? ` (${top.rating.toLowerCase()}, based on reviews)` : ''}` : '') +
-  (others.length ? `, with ${others.join(' and ')} as other options. ` : '. ') +
-  (otherPlatforms.length ? `Between them they run on ${otherPlatforms.join(', ')}.` : '');
+  (top
+    ? top.rating
+      ? `${top.name} is the best place to start (${top.rating.toLowerCase()}, based on reviews)${others.length ? `, with ${others.join(' and ')} as other options` : ''}. `
+      : `They include ${[top.name, ...others].join(', ').replace(/, ([^,]*)$/, ' and $1')}. `
+    : '') +
+  (otherPlatforms.length ? `Between them they run on ${andList(otherPlatforms.map((x) => (x === 'Browser' ? 'the web' : x)))}.` : '');
 
 const jsonld = [{
   '@context': 'https://schema.org',
@@ -68,7 +72,7 @@ const jsonld = [{
       {top && (
         <figure style="margin:0">
           <a href={top.url}><Shot app={top} eager sizes="(max-width: 900px) 100vw, 45vw" /></a>
-          <figcaption class="mono caption">Top pick: {top.name}{top.shotCredit && `, screenshot via ${top.shotCredit}`}</figcaption>
+          <figcaption class="mono caption">{top.rating ? 'Top pick' : 'Featured'}: {top.name}{top.shotCredit && `, screenshot via ${top.shotCredit}`}</figcaption>
         </figure>
       )}
     </div>
@@ -104,7 +108,7 @@ const jsonld = [{
             <p class="mono muted" style="margin:8px 0 12px">Free · {metaLine(a)}</p>
             <Rating app={a} long />
             <p style="margin:16px 0 0;color:var(--ink-2)">
-              {a.summary || a.note || `A free, open-source alternative to ${p.name}.`}
+              {a.summary || `A free, open-source alternative to ${p.name}${a.platformLabel ? `, for ${a.platformLabel}` : ''}.`}
             </p>
             {(a.gains.length > 0 || a.losses.length > 0) && (
               <div class="two" style="gap:24px;margin-top:16px">

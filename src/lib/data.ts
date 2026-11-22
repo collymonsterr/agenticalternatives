@@ -282,7 +282,7 @@ export function fmtDate(iso: string | null): string {
 }
 export const fmtNum = (n: number | null) => (n == null ? '' : n.toLocaleString('en-GB'));
 export const platformShort = (a: App) => (a.platforms.length ? a.platforms.join(' · ') : a.platformLabel || 'Platform not listed');
-export const metaLine = (a: App) => [platformShort(a), a.licence, a.stars != null ? `${fmtNum(a.stars)} stars` : ''].filter(Boolean).join(' · ');
+export const metaLine = (a: App) => [platformShort(a), a.stars != null ? `${fmtNum(a.stars)} GitHub stars` : ''].filter(Boolean).join(' · ');
 
 /** Meta description for an app page, 110–158 characters where the data allows. */
 export function appDescription(a: App): string {

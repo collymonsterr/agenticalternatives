@@ -58,9 +58,8 @@ const popular = paidWithPages.slice().sort((a, b) => b.apps.length - a.apps.leng
   )}
   <div class="utility">
     <div class="wrap">
-      <span class="mono">{visibleApps.length} free apps listed · Updated {fmtDate(DATA_DATE)}</span>
+      <span class="mono util-count">{visibleApps.length} free apps listed · Updated {fmtDate(DATA_DATE)}</span>
       <nav class="mono" aria-label="Utility">
-        <a href="/data/apps.json">Open data (JSON)</a>
         <a href={SITE.suggestUrl}>Suggest an app</a>
       </nav>
     </div>
@@ -75,9 +74,17 @@ const popular = paidWithPages.slice().sort((a, b) => b.apps.length - a.apps.leng
       })}
       <a href="/story/" aria-current={current === '/story/' ? 'page' : undefined}>The story</a>
     </nav>
+    <details class="mnav">
+      <summary class="mono">Browse categories</summary>
+      <nav aria-label="Categories (mobile)">
+        {nav.map((n) => <a href={`/category/${sectionSlug(n)}/`}>{n}</a>)}
+        <a href="/alternatives/">All paid apps, A–Z</a>
+        <a href="/story/">The story</a>
+      </nav>
+    </details>
     <form class="search" role="search" action="/alternatives/" method="get">
-      <label for="q" class="sr-only">Search a paid app</label>
-      <input id="q" name="q" type="search" placeholder="Search a paid app" autocomplete="off" />
+      <label for="q" class="sr-only">Search apps</label>
+      <input id="q" name="q" type="search" placeholder="Search apps…" autocomplete="off" />
     </form>
   </header>
   <main id="main">

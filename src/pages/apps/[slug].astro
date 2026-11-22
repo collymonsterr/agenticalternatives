@@ -37,6 +37,7 @@ const jsonld = [{
   ...(a.firstReleased && { datePublished: a.firstReleased }),
 }];
 const desc = appDescription(a);
+const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 ---
 <Base
   title={`${a.name}: Free ${mainPaid?.name ?? paidNames} Alternative (${year})`}
@@ -57,10 +58,9 @@ const desc = appDescription(a);
           {mainPaid?.logo && <img src={mainPaid.logo} alt="" width="24" height="24" style="border-radius:5px" />}Free {paidNames} alternative
         </p>
         <h1 class="h1">{a.name}</h1>
-        {(a.summary || a.note) && <p class="lede">{a.summary.split(/(?<=\.)\s/)[0] || a.note}</p>}
+        <p class="lede">{a.summary ? a.summary.split(/(?<=\.)\s/)[0] : `A free, open-source alternative to ${andList(a.paid.map((p) => p.name)) || a.replacesText}${os ? `, for ${andList(os.split(', '))}` : ''}.`}</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
           <Rating app={a} long />
-          {a.aiLevel && <span class="badge mono">AI-build evidence: {a.aiLevel}</span>}
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
           {a.website && a.website !== a.repo && <a href={a.website} class="btn primary" rel="nofollow noopener">Get it from {host(a.website)}</a>}
@@ -85,37 +85,45 @@ const desc = appDescription(a);
     </div>
   </section>
 
-  <section class="wrap" style="padding-bottom:56px">
-    <figure style="margin:0">
-      <Shot app={a} eager alt={`${a.name}, a free alternative to ${paidNames}`} sizes="(max-width: 1280px) 100vw, 1200px" />
-      {a.shot && <figcaption class="mono caption">Screenshot: {a.name}{a.shotCredit && `, via ${a.shotCredit}`}</figcaption>}
-    </figure>
-  </section>
+  {a.shot && (
+    <section class="wrap" style="padding-bottom:56px">
+      <figure style="margin:0">
+        <Shot app={a} eager alt={`${a.name}, a free alternative to ${paidNames}`} sizes="(max-width: 1280px) 100vw, 1200px" />
+        <figcaption class="mono caption">Screenshot: {a.name}{a.shotCredit && `, via ${a.shotCredit}`}</figcaption>
+      </figure>
+    </section>
+  )}
 
-  <section class="wrap" style="padding-bottom:56px">
-    <div class="two" style="padding-top:16px;border-top:1.5px solid var(--ink)">
-      <h2 class="h2">Can I switch today?</h2>
-      <div>
-        {a.summary ? <p style="margin:0;font-size:18px;line-height:29px">{a.summary}</p> : <p class="empty" style="margin:0">No write-up yet. {a.note && `Research note: ${a.note}.`}</p>}
-        {a.rating && <p class="mono faint" style="margin:12px 0 0">Rated “{a.rating}”: {RATING_TEXT[a.rating]} Based on the reviews and maker notes listed below, not our own testing.</p>}
+  {a.summary && (
+    <section class="wrap" style="padding-bottom:56px">
+      <div class="two" style="padding-top:16px;border-top:1.5px solid var(--ink)">
+        <h2 class="h2">Can I switch today?</h2>
+        <div>
+          <p style="margin:0;font-size:18px;line-height:29px">{a.summary}</p>
+          {a.rating && <p class="mono faint" style="margin:12px 0 0">Rated “{a.rating}”: {RATING_TEXT[a.rating]} Based on the reviews and maker notes listed below, not our own testing.</p>}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
-  <section class="wrap" style="padding-bottom:56px">
-    <div class="two">
-      <div>
-        <h2 class="h2">What you get</h2>
-        {a.gains.length ? <ul class="list">{a.gains.map((g) => <li><span aria-hidden="true">✓</span><span>{g}</span></li>)}</ul> : <p class="empty">Not recorded yet.</p>}
+  {(a.gains.length > 0 || a.losses.length > 0) && (
+    <section class="wrap" style="padding-bottom:56px">
+      <div class="two">
+        {a.gains.length > 0 && (
+          <div>
+            <h2 class="h2">What you get</h2>
+            <ul class="list">{a.gains.map((g) => <li><span aria-hidden="true">✓</span><span>{g}</span></li>)}</ul>
+          </div>
+        )}
+        {a.losses.length > 0 && (
+          <div>
+            <h2 class="h2">What you give up</h2>
+            <ul class="list">{a.losses.map((l) => <li><span aria-hidden="true">−</span><span>{l.text}{l.source && <span class="src">{l.source}</span>}</span></li>)}</ul>
+          </div>
+        )}
       </div>
-      <div>
-        <h2 class="h2">What you give up</h2>
-        {a.losses.length ? (
-          <ul class="list">{a.losses.map((l) => <li><span aria-hidden="true">−</span><span>{l.text}{l.source && <span class="src">{l.source}</span>}</span></li>)}</ul>
-        ) : <p class="empty">None recorded yet.</p>}
-      </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   {quotes.length > 0 && (
     <section class="band">
@@ -136,20 +144,25 @@ const desc = appDescription(a);
   <section class="wrap" style="padding-top:56px;padding-bottom:56px">
     <div class="two">
       <div>
-        <h2 class="h2">Is {a.name} safe?</h2>
-        <dl class="facts" style="margin-top:16px">
-          <dt>Code public</dt><dd>{a.repo ? <>Yes · {a.repoShort}</> : 'No public repository found'}</dd>
-          <dt>Licence</dt><dd>{a.licence}</dd>
-          <dt>Signed builds</dt><dd class="faint">Not checked yet</dd>
-        </dl>
+        <h2 class="h2">Is {a.name} safe to download?</h2>
         <p style="margin:16px 0 0;font-size:15px;line-height:24px;color:var(--ink-2)">
-          These are facts, not a security audit. Download it only from {a.website ? host(a.website) : 'the project'}{a.repo ? ' or its GitHub releases page' : ''}.
+          Here's what's publicly known. It isn't a security audit, and nobody here has reviewed the code. Get it only from the official links below.
         </p>
+        <p style="margin:16px 0 0;display:flex;gap:20px;flex-wrap:wrap">
+          {a.website && a.website !== a.repo && <a href={a.website} rel="nofollow noopener" class="link-accent">Official site: {host(a.website)} ↗</a>}
+          {a.repo && <a href={`${a.repo.replace(/\/$/, '')}/releases`} rel="nofollow noopener" class="link-accent">GitHub releases ↗</a>}
+        </p>
+        <dl class="facts" style="margin-top:16px">
+          <dt>Source code</dt><dd>{a.repo ? <>Public · <a href={a.repo} rel="nofollow noopener">{a.repoShort}</a></> : 'No public repository found'}</dd>
+          <dt>Licence</dt><dd>{a.licence}</dd>
+          {a.lastCommit && <><dt>Last code change</dt><dd>{fmtDate(a.lastCommit)}</dd></>}
+        </dl>
       </div>
       <div>
         <h2 class="h2">How it was built</h2>
-        {a.aiSummary ? <p style="margin:16px 0 0">{a.aiSummary}</p> : <p class="empty">No AI-build evidence recorded.</p>}
-        {a.aiLevel && <p class="mono" style="margin:12px 0 0">AI-build evidence: <span class="badge">{a.aiLevel}</span></p>}
+        {a.aiSummary && <p style="margin:16px 0 0">{a.aiSummary}</p>}
+        {a.aiLevel && <p class="mono" style="margin:12px 0 0">How clearly it's shown to be AI-built: <span class="badge">{a.aiLevel}</span></p>}
+        {!a.aiSummary && !a.aiLevel && <p style="margin:16px 0 0;color:var(--ink-2)">Listed because its makers describe building it with AI coding agents.</p>}
       </div>
     </div>
   </section>
@@ -180,9 +193,12 @@ const desc = appDescription(a);
     <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:start">
       <div style="max-width:52em">
         <h2 class="semi" style="margin:0;font-size:18px">Sources</h2>
-        <p class="mono muted" style="margin:8px 0 0">
-          {[...a.reviews.map((r) => r.label), a.repoShort && `${a.repoShort}`, `GitHub API, ${fmtDate(a.lastSynced ?? DATA_DATE)}`].filter(Boolean).join(' · ')}
-        </p>
+        <ul class="mono muted sources">
+          {a.reviews.map((r) => <li>{r.url ? <a href={r.url} rel="nofollow noopener">{r.label} ↗</a> : r.label}</li>)}
+          {a.repo && <li><a href={a.repo} rel="nofollow noopener">{a.repoShort} ↗</a></li>}
+          {a.website && a.website !== a.repo && <li><a href={a.website} rel="nofollow noopener">{host(a.website)} ↗</a></li>}
+        </ul>
+        <p class="mono faint small" style="margin:8px 0 0">Stars, commits and releases from the GitHub API, {fmtDate(a.lastSynced ?? DATA_DATE)}.</p>
       </div>
       <a href={SITE.correctionUrl(a.slug)} class="mono accent">Spotted something wrong? Tell us →</a>
     </div>

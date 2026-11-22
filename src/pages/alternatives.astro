@@ -43,7 +43,7 @@ const apps = [...visibleApps].sort((a, b) => a.name.localeCompare(b.name));
       });
       const note = document.getElementById('result-note')!;
       note.hidden = false;
-      note.textContent = shown ? `${shown} matches for “${q}”.` : `Nothing matches “${q}” yet. Suggest it using the link at the top of the page.`;
+      note.textContent = shown ? `${shown} ${shown === 1 ? 'match' : 'matches'} for “${q}”.` : `Nothing matches “${q}” yet. Suggest it using the link at the top of the page.`;
       const paidHits = [...document.querySelectorAll<HTMLLIElement>('#paid-list li')].filter((li) => !li.hidden);
       if (paidHits.length === 1 && (paidHits[0].dataset.name === q)) location.replace(paidHits[0].querySelector('a')!.href);
     }
