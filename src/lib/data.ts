@@ -11,14 +11,16 @@ import { SECTIONS, sectionSlug } from './site';
 /** PREVIEW=1 shows drafts (marked noindex) so the site can be reviewed before anything is published. */
 export const PREVIEW = process.env.PREVIEW === '1';
 
-export type RatingLabel = 'Daily driver' | 'Basics done' | 'For the odd job' | 'Not enough evidence';
-export const RATING_STEPS: Record<RatingLabel, number> = { 'Daily driver': 4, 'Basics done': 3, 'For the odd job': 2, 'Not enough evidence': 0 };
+export type RatingLabel = 'Daily driver' | 'Good for most jobs' | 'Promising' | 'Too early to tell';
+export const RATING_STEPS: Record<RatingLabel, number> = { 'Daily driver': 4, 'Good for most jobs': 3, 'Promising': 2, 'Too early to tell': 0 };
 export const RATING_TEXT: Record<RatingLabel, string> = {
-  'Daily driver': 'Several recent, independent users report using it for everyday work, with no recurring blocker found.',
-  'Basics done': 'Credible reports say the main job works, with real gaps.',
-  'For the odd job': 'Useful for a narrow job, but rough or limited.',
-  'Not enough evidence': "Looked into, but there isn't enough independent feedback yet to judge.",
+  'Daily driver': 'Several independent users say they use it for everyday work.',
+  'Good for most jobs': 'Reviews say the main jobs work well, with a few gaps or rough edges.',
+  'Promising': 'Already useful for simpler jobs, but early: expect rough edges.',
+  'Too early to tell': "Looked into, but there isn't enough independent feedback yet to judge.",
 };
+/** Earlier label names, still accepted from the sheet. */
+const RATING_ALIASES: Record<string, RatingLabel> = { 'Basics done': 'Good for most jobs', 'For the odd job': 'Promising', 'Not enough evidence': 'Too early to tell' };
 
 export type Platform = 'Mac' | 'Windows' | 'Linux' | 'Browser';
 export const PLATFORMS: Platform[] = ['Mac', 'Windows', 'Linux', 'Browser'];
@@ -58,6 +60,8 @@ export interface App {
   repo: string | null;
   repoShort: string | null;
   summary: string;
+  tagline: string; // one line: what's different about it
+  verdict: string; // the 'Can I switch today?' answer
   gains: string[];
   losses: Point[];
   reviews: Source[];
@@ -229,7 +233,7 @@ function load() {
         published,
         visible,
         featured: clean(r['Featured']).toUpperCase() === 'TRUE',
-        rating: ratingRaw in RATING_STEPS ? ratingRaw : null,
+        rating: ratingRaw in RATING_STEPS ? ratingRaw : RATING_ALIASES[ratingRaw] ?? null,
         replacesText,
         paid: paid.filter((p) => rep.includes(p.match)),
         category: clean(r['Category']),
@@ -239,6 +243,8 @@ function load() {
         repo,
         repoShort: repo ? repo.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : null,
         summary: clean(r['Summary (draft)']),
+        tagline: clean(r['Tagline']),
+        verdict: clean(r['Verdict']),
         gains: lines(r['What you get (draft)']),
         losses: parsePoints(r['What you give up (draft)']),
         reviews: parseSources(r['Review sources']),
@@ -320,6 +326,7 @@ export const metaLine = (a: App) => [platformShort(a), a.stars != null ? `${fmtN
 /** Meta description for an app page, 110–158 characters where the data allows. */
 export function appDescription(a: App): string {
   const paid = a.paid.map((p) => p.name).join(', ') || a.replacesText;
+  if (a.tagline && a.tagline.length >= 90) return a.tagline;
   if (a.summary && a.summary.length >= 110) return a.summary.length > 158 ? a.summary.slice(0, 155).replace(/\s+\S*$/, '') + '…' : a.summary;
   const bits = [
     `${a.name} is a free, open-source ${paid} alternative for ${platformShort(a).replace(/ · /g, ', ')}`,

@@ -10,6 +10,12 @@ Text cells use one item per line:
 - **What you get:** one feature per line.
 - **What you give up:** `What you lose | Source, date`
 - **Review sources:** `Publisher, date | Quote (optional) | https://link`
+- **Gallery:** `https://image-url | caption | credit`, one image per line
+- **Tagline:** one sentence on what's different about the app (cards and the top of its page)
+- **Summary (draft):** the "About" section. **Verdict:** the "Can I switch today?" answer
+- **Rating:** Daily driver, Good for most jobs, Promising, or Too early to tell. Be cautiously optimistic: a few bad reports don't pull an app down
+
+Category intros and "Where to start" picks live in `SECTION_INTROS` in `src/lib/site.ts`.
 
 ## Commands
 

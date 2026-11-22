@@ -214,3 +214,17 @@ table.glance td.num { font-family: var(--mono); font-size: 13px; white-space: no
 .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-subtle); }
 .gallery a:hover img { border-color: var(--ink); }
 .gallery figcaption { margin-top: 8px; font-size: 12px; line-height: 17px; color: var(--ink-2); }
+.gallery-wrap { position: relative; }
+.gallery-btn { position: absolute; top: calc(20px + min(380px, 78vw) * 0.3125 - 22px); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink); background: #fff; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.15); display: grid; place-items: center; }
+.gallery-btn:hover { background: var(--ink); color: #fff; }
+.gallery-btn.next { right: 8px; }
+.gallery-btn.prev { left: 8px; }
+.gallery-btn[hidden] { display: none; }
+
+/* Category intro: where to start */
+.start { margin-top: 24px; max-width: 46em; }
+.start-list { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+.start-list li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; column-gap: 4px; font-size: 16px; line-height: 25px; color: var(--ink-2); }
+.start-list li::before { content: counter(s) "."; font-family: var(--mono, ui-monospace, monospace); color: var(--ink-3); }
+.start-name { font-weight: 650; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.start-list li p { margin: 0; }

@@ -9,7 +9,7 @@ import { assignSlugs } from './lib.mjs';
 
 const FIELDS = ['Status', 'Publish', 'Rating', 'Replaces', 'Platform', 'Website', 'GitHub repo', 'Summary (draft)', 'What you get (draft)', 'What you give up (draft)', 'Review sources', 'Licence'];
 // Added later: only hashed when filled, so adding the columns didn't move every app's date.
-const EXTRA = ['Gallery', 'Setup needed'];
+const EXTRA = ['Gallery', 'Setup needed', 'Tagline', 'Verdict'];
 const today = process.env.LASTMOD_DATE || new Date().toISOString().slice(0, 10);
 const file = 'data/lastmod.json';
 const prev = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { apps: {} };

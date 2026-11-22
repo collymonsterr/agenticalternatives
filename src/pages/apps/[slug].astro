@@ -27,7 +27,7 @@ const jsonld = [{
   '@type': 'SoftwareApplication',
   name: a.name,
   url: new URL(a.url, SITE.url).href,
-  description: a.summary || `A free, open-source alternative to ${paidNames}.`,
+  description: a.tagline || a.summary || `A free, open-source alternative to ${paidNames}.`,
   applicationCategory: mainPaid?.section === 'Video editing' ? 'MultimediaApplication' : mainPaid?.section === 'Photo and design' ? 'DesignApplication' : 'BusinessApplication',
   ...(os && { operatingSystem: os }),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -58,7 +58,7 @@ const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
           {mainPaid?.logo && <img src={mainPaid.logo} alt="" width="24" height="24" style="border-radius:5px" />}Free {paidNames} alternative
         </p>
         <h1 class="h1">{a.name}</h1>
-        <p class="lede">{a.summary ? a.summary.split(/(?<=\.)\s/)[0] : `A free, open-source alternative to ${andList(a.paid.map((p) => p.name)) || a.replacesText}${os ? `, for ${andList(os.split(', '))}` : ''}.`}</p>
+        <p class="lede">{a.tagline || (a.summary ? a.summary.split(/(?<=\.)\s/)[0] : `A free, open-source alternative to ${andList(a.paid.map((p) => p.name)) || a.replacesText}${os ? `, for ${andList(os.split(', '))}` : ''}.`)}</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px">
           <Rating app={a} long />
         </div>
@@ -93,6 +93,7 @@ const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
         <figcaption class="mono caption">Screenshot: {a.name}{a.shotCredit && `, via ${a.shotCredit}`}</figcaption>
       </figure>
       {a.gallery.length > 0 && (
+        <div class="gallery-wrap">
         <div class="gallery" role="list" aria-label={`More ${a.name} screenshots`}>
           {a.gallery.map((g) => (
             <figure role="listitem">
@@ -101,6 +102,9 @@ const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
             </figure>
           ))}
         </div>
+        <button type="button" class="gallery-btn prev" aria-label="Previous screenshots" hidden>←</button>
+        <button type="button" class="gallery-btn next" aria-label="More screenshots" hidden>→</button>
+        </div>
       )}
     </section>
   )}
@@ -108,10 +112,23 @@ const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
   {a.summary && (
     <section class="wrap" style="padding-bottom:56px">
       <div class="two" style="padding-top:16px;border-top:1.5px solid var(--ink)">
+        <h2 class="h2">About {a.name}</h2>
+        <p style="margin:0;font-size:18px;line-height:29px">{a.summary}</p>
+      </div>
+    </section>
+  )}
+
+  {(a.verdict || a.rating) && (
+    <section class="wrap" style="padding-bottom:56px">
+      <div class="two" style="padding-top:16px;border-top:1.5px solid var(--ink)">
         <h2 class="h2">Can I switch today?</h2>
         <div>
-          <p style="margin:0;font-size:18px;line-height:29px">{a.summary}</p>
-          {a.rating && <p class="mono faint" style="margin:12px 0 0">Rated “{a.rating}”: {RATING_TEXT[a.rating]} Based on the reviews and maker notes listed below, not our own testing.</p>}
+          {a.verdict && <p style="margin:0;font-size:18px;line-height:29px">{a.verdict}</p>}
+          {a.rating && (
+            <p class="mono faint" style="margin:12px 0 0">
+              <Rating app={a} /> {RATING_TEXT[a.rating]} Based on the reviews and maker notes listed below, not our own testing.
+            </p>
+          )}
         </div>
       </div>
     </section>
@@ -214,4 +231,22 @@ const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
       <a href={SITE.correctionUrl(a.slug)} class="mono accent">Spotted something wrong? Tell us →</a>
     </div>
   </section>
+  <script>
+    // Arrow buttons for the screenshot strip. Without JS the strip still scrolls sideways.
+    document.querySelectorAll<HTMLElement>('.gallery-wrap').forEach((wrap) => {
+      const strip = wrap.querySelector<HTMLElement>('.gallery')!;
+      const prev = wrap.querySelector<HTMLButtonElement>('.prev')!;
+      const next = wrap.querySelector<HTMLButtonElement>('.next')!;
+      const step = () => (strip.querySelector('figure')?.getBoundingClientRect().width ?? 300) + 16;
+      const update = () => {
+        prev.hidden = strip.scrollLeft < 8;
+        next.hidden = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 8;
+      };
+      prev.addEventListener('click', () => strip.scrollBy({ left: -step(), behavior: 'smooth' }));
+      next.addEventListener('click', () => strip.scrollBy({ left: step(), behavior: 'smooth' }));
+      strip.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+  </script>
 </Base>

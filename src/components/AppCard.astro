@@ -3,7 +3,7 @@ import Shot from './Shot.astro';
 import { metaLine, type App } from '../lib/data';
 interface Props { app: App; sub?: string }
 const { app, sub } = Astro.props;
-const desc = app.summary ? app.summary.split(/(?<=\.)\s/)[0] : '';
+const desc = app.tagline || (app.summary ? app.summary.split(/(?<=\.)\s/)[0] : '');
 const altTo = sub ?? `Alternative to ${app.paid.map((p) => p.name).join(', ') || app.replacesText}`;
 ---
 <a href={app.url} style="display:block" data-platforms={app.platforms.join(',')}>

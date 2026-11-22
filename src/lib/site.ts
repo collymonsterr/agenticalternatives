@@ -64,3 +64,82 @@ export const ESTABLISHED: Record<string, { name: string; url: string }[]> = {
   Loom: [{ name: 'OBS Studio', url: 'https://obsproject.com/' }],
   Figma: [{ name: 'Penpot', url: 'https://penpot.app/' }],
 };
+
+/** Category page intros: the context, then a few places to start (Colin's request, Nov 2026). */
+export const SECTION_INTROS: Record<string, { intro: string; start: { app: string; why: string }[] }> = {
+  Dictation: {
+    intro: "Wispr Flow and Superwhisper charge a monthly subscription to turn your voice into text. Open speech models such as Whisper and Parakeet now do the same job on your own computer, and a wave of free apps has been built around them. Most work the same way: hold a key, speak, and the words appear wherever you're typing.",
+    start: [
+      { app: 'Handy', why: 'The most established, with daily users on Mac, Windows and Linux. Start here.' },
+      { app: 'OpenWhispr', why: 'If you want the choice of a local model or a cloud one.' },
+      { app: 'inlaut', why: 'Offline menu-bar dictation for the Mac, tuned for English and German.' },
+    ],
+  },
+  'Meeting notes': {
+    intro: "Granola, Otter and Fireflies made AI meeting notes mainstream, but they charge monthly and send your calls to the cloud. The free alternatives here record your microphone and system audio directly, so no bot joins the call, and most transcribe on your own computer, so the recording never leaves it.",
+    start: [
+      { app: 'Meetily', why: 'The best known, and one of the few that also runs on Windows and Linux.' },
+      { app: 'Minutes', why: 'Saves notes as Markdown files that Claude Code and other AI tools can search.' },
+      { app: 'Anarlog (ex-Hyprnote)', why: 'Granola-style notes for the Mac: your own notes merged with the transcript.' },
+    ],
+  },
+  'Video editing': {
+    intro: "CapCut, Premiere Pro and Descript cover everything from TikToks to feature edits, at a monthly price. The free apps here range from quick social-video editors with built-in AI captions and voices to from-scratch rebuilds of Premiere and After Effects.",
+    start: [
+      { app: 'Concat', why: 'Captions, AI voices and background removal on every platform, phones included.' },
+      { app: 'OpenCut', why: 'The best-known open-source CapCut alternative, in your browser.' },
+      { app: 'FilmCraft', why: 'Premiere-style timeline editing from the ArtCraft suite.' },
+    ],
+  },
+  'Screen capture': {
+    intro: "Screen Studio, CleanShot X and Loom are some of the best-loved paid tools on the Mac. Their free counterparts here cover polished demo videos with automatic zooms, everyday screenshots with annotations, and Loom-style recordings you can share with a link.",
+    start: [
+      { app: 'OpenScreen', why: 'Polished demo videos with automatic zooms, on Mac, Windows and Linux.' },
+      { app: 'Capso', why: 'Native Mac screenshots and recordings, in the style of CleanShot X.' },
+      { app: 'Cap', why: 'Loom-style recordings you can share straight away, on Mac and Windows.' },
+    ],
+  },
+  'Photo and design': {
+    intro: "Adobe, Figma and Canva subscriptions add up quickly. This is where AI-built software has moved fastest: the ArtCraft suite rebuilt Photoshop, Lightroom, Illustrator and InDesign in a matter of weeks, and a new kind of design tool lets AI agents work on the canvas alongside you.",
+    start: [
+      { app: 'PhotoCraft', why: "Photoshop's layout, rebuilt. Reviewers found everyday edits worked." },
+      { app: 'Compositor', why: "A native Mac photo editor, if you'd rather not run a cross-platform app." },
+      { app: 'OpenPencil', why: "A Figma-style editor that opens and saves Figma's own .fig files." },
+    ],
+  },
+  'Office and docs': {
+    intro: "Microsoft 365, Acrobat Pro and Notion are some of the most common software subscriptions. The free apps here include from-scratch rebuilds of Word, Excel, PowerPoint and Acrobat, plus Notion-style notebooks that keep your notes on your own computer.",
+    start: [
+      { app: 'WordCraft', why: 'Opens .docx files in a Word-style layout.' },
+      { app: 'PdfCraft', why: 'Read, annotate and edit PDFs in an Acrobat-style app.' },
+      { app: 'Thought Desk', why: 'A fast, private Notion-style notebook.' },
+    ],
+  },
+  'Mac and PC utilities': {
+    intro: "Small utilities like Raycast, Bartender and DaisyDisk charge a fee or a subscription for a single job. These free versions do the same jobs, and several come from developers who built them for themselves first.",
+    start: [
+      { app: 'OpenLogi', why: "Set up your Logitech mouse without Logitech's account or tracking." },
+      { app: 'holzBar', why: 'A tidy, customisable menu bar, building on the popular Ice.' },
+      { app: 'OpenDisk', why: "See what's filling your drive in seconds." },
+    ],
+  },
+  'AI voice': {
+    intro: "ElevenLabs set the standard for realistic AI voices and voice cloning, on a subscription. These free studios run open voice models on your own computer, so your recordings and cloned voices stay private.",
+    start: [
+      { app: 'Voicebox', why: 'An all-in-one studio for cloning voices and generating speech.' },
+      { app: 'VoiceStudio', why: 'Adds dubbing and audiobook creation, in hundreds of languages.' },
+    ],
+  },
+  'Business and productivity': {
+    intro: "Jira, Trello, Linear, Todoist and Typeform all charge more as your team grows. The free alternatives here can run on your own server, and several are built so AI agents can pick up tasks alongside people.",
+    start: [
+      { app: 'Paca', why: 'A Jira and Trello-style board, free for good and run as a non-profit.' },
+      { app: "It's a Plan", why: 'Linear-style issue tracking you host yourself.' },
+      { app: 'OpenForm', why: 'Typeform-style forms, one question at a time.' },
+    ],
+  },
+  'Pro tools': {
+    intro: "AutoCAD and Pro Tools are expensive, specialist software. The ArtCraft suite has started rebuilding them from scratch. They're early, but they show how far AI-built software is already reaching.",
+    start: [],
+  },
+};

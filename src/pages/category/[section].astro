@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import AppCard from '../../components/AppCard.astro';
 import PlatformSwitch from '../../components/PlatformSwitch.astro';
-import { SITE, sectionSlug } from '../../lib/site';
+import { SITE, sectionSlug, SECTION_INTROS } from '../../lib/site';
 import { sectionsWithPaid, appsInSection, fmtDate, DATA_DATE } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -11,6 +11,8 @@ export function getStaticPaths() {
 const { s } = Astro.props as { s: ReturnType<typeof sectionsWithPaid>[number] };
 const apps = appsInSection(s.name);
 const url = `/category/${sectionSlug(s.name)}/`;
+const intro = SECTION_INTROS[s.name];
+const start = (intro?.start ?? []).map((x) => ({ ...x, a: apps.find((a) => a.name === x.app) })).filter((x) => x.a);
 const jsonld = [{
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Free ${s.name.toLowerCase()} apps`, url: new URL(url, SITE.url).href,
   mainEntity: { '@type': 'ItemList', numberOfItems: apps.length, itemListElement: apps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(a.url, SITE.url).href, name: a.name })) },
@@ -27,7 +29,17 @@ const jsonld = [{
   <section class="wrap" style="padding-bottom:40px">
     <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{s.name}</span></nav>
     <h1 class="h1 sm">Free {s.name.toLowerCase()} apps</h1>
-    <p class="lede">{apps.length} free, open-source apps for {s.sub}, replacing {s.paid.map((p) => p.name).join(', ')}.</p>
+    <p class="lede">{intro?.intro ?? `${apps.length} free, open-source apps for ${s.sub}, replacing ${s.paid.map((p) => p.name).join(', ')}.`}</p>
+    {start.length > 0 && (
+      <div class="start">
+        <p class="mono faint" style="margin:0 0 10px">Where to start</p>
+        <ol class="start-list">
+          {start.map((x) => (
+            <li><p><a href={x.a!.url} class="start-name">{x.a!.name}</a>: {x.why}</p></li>
+          ))}
+        </ol>
+      </div>
+    )}
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
       {s.paid.map((p) => (
         <a href={p.url} class="badge" style="padding:8px 12px">

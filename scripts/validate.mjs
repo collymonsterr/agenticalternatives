@@ -10,7 +10,7 @@ const warn = [];
 const apps = parse(readFileSync('data/apps.csv'), { columns: true, skip_empty_lines: true, trim: true });
 const paid = parse(readFileSync('data/paid-apps.csv'), { columns: true, skip_empty_lines: true, trim: true });
 const STATUSES = ['To review', 'Draft', 'Published', 'Excluded'];
-const RATINGS = ['', 'Daily driver', 'Basics done', 'For the odd job'];
+const RATINGS = ['', 'Daily driver', 'Good for most jobs', 'Promising', 'Too early to tell', 'Basics done', 'For the odd job', 'Not enough evidence'];
 const matches = paid.map((p) => (p['Match text'] || p['Paid app']).toLowerCase());
 
 const slugs = new Map();
