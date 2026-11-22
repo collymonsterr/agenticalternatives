@@ -3,9 +3,9 @@ export const SITE = {
   name: 'agenticalternatives.to',
   url: 'https://agenticalternatives.to',
   tagline: 'Free, open-source apps that replace the software you pay for.',
-  suggestUrl: 'https://github.com/agenticalternatives/site/issues/new?template=suggest-app.yml',
+  suggestUrl: 'https://github.com/collymonsterr/agenticalternatives/issues/new?template=suggest-app.yml',
   correctionUrl: (slug: string) =>
-    `https://github.com/agenticalternatives/site/issues/new?template=correction.yml&title=${encodeURIComponent('Correction: ' + slug)}`,
+    `https://github.com/collymonsterr/agenticalternatives/issues/new?template=correction.yml&title=${encodeURIComponent('Correction: ' + slug)}`,
 };
 
 export const sectionSlug = (name: string) => name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
