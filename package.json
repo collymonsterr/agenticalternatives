@@ -1,0 +1,26 @@
+{
+  "name": "agenticalternatives",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "PREVIEW=1 astro dev",
+    "build": "astro build && node scripts/validate.mjs --dist",
+    "build:preview": "PREVIEW=1 astro build && node scripts/validate.mjs --dist",
+    "preview": "astro preview",
+    "sync": "node scripts/sync-sheet.mjs",
+    "signals": "node scripts/fetch-signals.mjs",
+    "shots": "node scripts/fetch-shots.mjs",
+    "validate": "node scripts/validate.mjs",
+    "lastmod": "node scripts/lastmod.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "astro": "^7.4.1",
+    "csv-parse": "^7.0.3",
+    "csv-stringify": "^6.9.0"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}

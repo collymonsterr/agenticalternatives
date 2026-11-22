@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import Shot from '../components/Shot.astro';
+import AppCard from '../components/AppCard.astro';
+import Rating from '../components/Rating.astro';
+import PlatformSwitch from '../components/PlatformSwitch.astro';
+import { SITE, SECTIONS, SHELVES, HERO, WORTH_A_LOOK, STORY_STRIP, sectionSlug } from '../lib/site';
+import { visibleApps, paidWithPages, appByName, appsInSection, sortApps, metaLine, fmtDate, fmtNum, platformShort, RATING_STEPS, RATING_TEXT, DATA_DATE, type RatingLabel } from '../lib/data';
+
+const heroApp = [appByName(HERO.app), ...sortApps(visibleApps.filter((a) => a.featured && a.shotKind === 'product-ui'))].find((a) => a?.visible && a.shot);
+const heroPaid = heroApp?.paid[0];
+
+const wall = SECTIONS.map((s) => ({ ...s, paid: paidWithPages.filter((p) => p.section === s.name && p.onHomepage) })).filter((s) => s.paid.length);
+
+const shelves = SHELVES.map((sh) => {
+  const all = appsInSection(sh.section);
+  return { ...sh, all, items: all.slice(0, 4), href: `/category/${sectionSlug(sh.section)}/` };
+}).filter((s) => s.items.length);
+
+const worth = WORTH_A_LOOK.map((w) => ({ ...w, app: appByName(w.app) })).filter((w) => w.app?.visible);
+const story = STORY_STRIP.map((n) => appByName(n)).filter((a) => a?.visible);
+const recent = visibleApps.filter((a) => a.firstReleased).sort((a, b) => b.firstReleased!.localeCompare(a.firstReleased!)).slice(0, 6);
+
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: SITE.url + '/', description: SITE.tagline,
+    potentialAction: { '@type': 'SearchAction', target: SITE.url + '/alternatives/?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url + '/', logo: SITE.url + '/favicon.svg' },
+];
+const labels = Object.keys(RATING_STEPS) as RatingLabel[];
+---
+<Base
+  title="Agentic Alternatives: Free, Open-Source Replacements for Paid Apps"
+  description={`${visibleApps.length} free, open-source alternatives to Photoshop, Office, CapCut, Wispr Flow, Granola and more, with what you give up by switching. Updated ${fmtDate(DATA_DATE)}.`}
+  jsonld={jsonld}
+  ogImage={heroApp?.shot}
+>
+  <section class="wrap hero">
+    <div>
+      <p class="mono eyebrow">The honest guide to switching</p>
+      <h1 class="h1">Free alternatives to the apps you pay for.</h1>
+      <p class="lede">{SITE.tagline}</p>
+      <div style="margin-top:28px"><PlatformSwitch /></div>
+      <a href="#paid" class="link-accent" style="display:inline-block;margin-top:28px">Browse by what you pay for ↓</a>
+    </div>
+    {heroApp && (
+      <figure style="margin:0">
+        <a href={heroApp.url}><Shot app={heroApp} alt={heroApp.name === HERO.app ? HERO.alt : undefined} eager style="border-radius:8px" sizes="(max-width: 900px) 100vw, 60vw" /></a>
+        <figcaption class="hero-cap">
+          <span class="swap">
+            {heroPaid?.logo && <img src={heroPaid.logo} alt="" width="28" height="28" style="border-radius:6px" />}
+            {heroPaid?.name ?? heroApp.replacesText} <span class="accent">→</span> <a href={heroApp.url}>{heroApp.name}</a>
+          </span>
+          <span class="mono muted meta">Free · {metaLine(heroApp)}</span>
+          <Rating app={heroApp} />
+        </figcaption>
+        {heroApp.shotCredit && <p class="mono caption">Screenshot: {heroApp.name}, via {heroApp.shotCredit}</p>}
+      </figure>
+    )}
+  </section>
+
+  {wall.length > 0 && (
+    <section id="paid" class="band">
+      <div class="wrap" style="padding-top:56px;padding-bottom:64px">
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px">
+          <div>
+            <h2 class="h2 big">What do you pay for?</h2>
+            <p style="margin:8px 0 0;color:var(--ink-2)">Pick an app to see its free alternatives and what you'd give up by switching.</p>
+          </div>
+          <a href="/alternatives/" class="mono accent">All paid apps, A–Z →</a>
+        </div>
+        <div class="cats">
+          {wall.map((s) => (
+            <div class="cat">
+              <div class="cathead"><h3><a href={`/category/${sectionSlug(s.name)}/`}>{s.name}</a></h3><span class="mono faint small">{s.sub}</span></div>
+              <div class="tiles">
+                {s.paid.slice(0, 5).map((p) => (
+                  <a href={p.url} class="tile">
+                    <span class="frame">{p.logo ? <img src={p.logo} alt="" width="52" height="52" loading="lazy" /> : <span class="initial">{p.name[0]}</span>}</span>
+                    <span class="tile-name">{p.name}</span>
+                    <span class="tile-count mono">{p.apps.length} free {p.apps.length === 1 ? 'option' : 'options'}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="mono small faint" style="margin:40px 0 0">Counts as of {fmtDate(DATA_DATE)}. App icons belong to their makers and are shown only to name the product.</p>
+      </div>
+    </section>
+  )}
+
+  <div style="padding-top:80px">
+    {shelves.map((sh) => (
+      <section class="wrap" style="padding-bottom:64px">
+        <div class="section-head">
+          <div><h2 class="h2" style="font-size:26px;line-height:32px">{sh.title}</h2><p>{sh.sub}</p></div>
+          <a href={sh.href} class="mono accent">All {sh.all.length} {sh.section.toLowerCase()} apps →</a>
+        </div>
+        <div class="grid4">{sh.items.map((a) => <AppCard app={a} />)}</div>
+      </section>
+    ))}
+  </div>
+
+  {worth.length > 0 && (
+    <section class="wrap" style="padding-top:24px;padding-bottom:88px">
+      <div style="margin-bottom:32px;max-width:760px">
+        <p class="mono eyebrow">Worth a look</p>
+        <h2 class="h2 big">Swaps you might not know about</h2>
+      </div>
+      <div class="grid4">
+        {worth.map(({ app, line }) => {
+          const p = app!.paid[0];
+          return (
+            <a href={app!.url} class="swapcard" data-platforms={app!.platforms.join(',')}>
+              <span class="top">
+                {p?.logo && <img src={p.logo} alt="" width="32" height="32" style="border-radius:7px" />}
+                <span class="mono muted">{p?.name ?? app!.replacesText}</span><span class="accent">→</span>
+                <span style="font-weight:700;font-size:17px;font-stretch:112%">{app!.name}</span>
+              </span>
+              <Shot app={app!} />
+              <span style="font-size:15px;line-height:23px">{line}</span>
+              <span class="mono muted small" style="margin-top:auto">{metaLine(app!)}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="wrap" style="padding-top:72px;padding-bottom:72px">
+      <div style="display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:end;margin-bottom:40px">
+        <div style="max-width:680px">
+          <p class="mono eyebrow">The story · Oct–Nov 2026</p>
+          <h2 class="h2 big" style="font-size:44px;line-height:48px">Adobe and Office, rebuilt for free in weeks.</h2>
+          <p style="margin:20px 0 0;font-size:18px;line-height:29px;color:#333">In October 2026 Brandon Thomas of ArtCraft released free, open-source rebuilds of seven Adobe apps, made with Claude Opus 5.5, then Word, Excel and PowerPoint. They're not perfect clones, but for the basics they work.</p>
+        </div>
+        <a href="/story/" class="link-accent">Read the story →</a>
+      </div>
+      {story.length > 0 && (
+        <div class="grid4">
+          {story.map((a) => (
+            <a href={a!.url} style="display:block">
+              <Shot app={a!} />
+              <span style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:8px">
+                <span style="font-weight:700;font-size:18px;font-stretch:112%">{a!.name}</span>
+                <span class="mono muted">for {a!.paid[0]?.name ?? a!.replacesText}</span>
+              </span>
+              <span class="mono muted small">{a!.stars != null && `${fmtNum(a!.stars)} stars`}</span>
+            </a>
+          ))}
+        </div>
+      )}
+      <div class="legend">
+        <div>
+          <h3 class="semi" style="margin:0;font-size:22px;line-height:30px;font-weight:700">Not perfect. Worth watching.</h3>
+          <p style="margin:12px 0 0;font-size:17px;line-height:28px;color:#333">These apps aren't perfect, and many are still early betas. We think this is where software is heading, so we're documenting them as they grow up, and showing you which ones reviewers rate as ready for everyday use and which are better for the odd job.</p>
+        </div>
+        <div class="legend-items">
+          {labels.map((l) => (
+            <div class="legend-item">
+              <span class="badge mono"><span class="meter" aria-hidden="true">{[1, 2, 3, 4, 5].map((i) => <span class={i <= RATING_STEPS[l] ? 'on' : ''} />)}</span>{l}</span>
+              <p>{RATING_TEXT[l]}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {recent.length > 0 && (
+    <section class="wrap" style="padding-top:72px;padding-bottom:64px">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:16px">
+        <h2 class="h2" style="font-size:26px;line-height:32px">Just added</h2>
+        <a href="/alternatives/" class="mono accent">Everything A–Z →</a>
+      </div>
+      <div style="border-bottom:1px solid var(--line)">
+        {recent.map((a) => (
+          <a href={a.url} class="recent" data-platforms={a.platforms.join(',')}>
+            <span class="mono muted">{fmtDate(a.firstReleased)}</span>
+            <span style="font-weight:700;font-size:17px;font-stretch:112%">{a.name}</span>
+            <span style="color:var(--ink-2)">Instead of {a.paid.map((p) => p.name).join(', ') || a.replacesText}</span>
+            <span class="mono muted">{platformShort(a)}</span>
+            <span class="mono muted" style="text-align:right">{a.stars != null && `${fmtNum(a.stars)} stars`}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>

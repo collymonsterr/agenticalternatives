@@ -1,0 +1,42 @@
+Paid app,Site section,Page URL,On homepage,Match text,Logo
+Photoshop,Photo and design,/free-photoshop-alternatives/,TRUE,Photoshop,/logos/photoshop.png
+Lightroom,Photo and design,/free-lightroom-alternatives/,TRUE,Lightroom,/logos/lightroom.png
+Illustrator,Photo and design,/free-illustrator-alternatives/,TRUE,Illustrator,/logos/illustrator.png
+Figma,Photo and design,/free-figma-alternatives/,TRUE,Figma,/logos/figma.png
+Canva,Photo and design,/free-canva-alternatives/,TRUE,Canva,/logos/canva.png
+InDesign,Photo and design,/free-indesign-alternatives/,FALSE,InDesign,
+Word,Office and docs,/free-word-alternatives/,TRUE,Word,/logos/word.png
+Excel,Office and docs,/free-excel-alternatives/,TRUE,Excel,/logos/excel.png
+PowerPoint,Office and docs,/free-powerpoint-alternatives/,TRUE,PowerPoint,/logos/powerpoint.png
+Acrobat Pro,Office and docs,/free-acrobat-pro-alternatives/,TRUE,Acrobat,/logos/acrobat.png
+Notion,Office and docs,/free-notion-alternatives/,TRUE,Notion,/logos/notion.png
+Grammarly,Office and docs,/free-grammarly-alternatives/,FALSE,Grammarly,
+Outlook,Office and docs,/free-outlook-alternatives/,FALSE,Outlook,
+Wispr Flow,Dictation,/free-wispr-flow-alternatives/,TRUE,Wispr Flow,/logos/wisprflow.png
+Superwhisper,Dictation,/free-superwhisper-alternatives/,TRUE,Superwhisper,/logos/superwhisper.png
+Granola,Meeting notes,/free-granola-alternatives/,TRUE,Granola,/logos/granola.png
+Otter,Meeting notes,/free-otter-alternatives/,TRUE,Otter,/logos/otter.png
+CapCut,Video editing,/free-capcut-alternatives/,TRUE,CapCut,/logos/capcut.png
+Premiere Pro,Video editing,/free-premiere-pro-alternatives/,TRUE,Premiere,/logos/premiere.png
+After Effects,Video editing,/free-after-effects-alternatives/,TRUE,After Effects,/logos/aftereffects.png
+Descript,Video editing,/free-descript-alternatives/,FALSE,Descript,
+OpusClip,Video editing,/free-opusclip-alternatives/,FALSE,OpusClip,
+CleanShot X,Screen capture,/free-cleanshot-x-alternatives/,TRUE,CleanShot X,/logos/cleanshot.png
+Screen Studio,Screen capture,/free-screen-studio-alternatives/,TRUE,Screen Studio,/logos/screenstudio.png
+Loom,Screen capture,/free-loom-alternatives/,TRUE,Loom,/logos/loom.png
+Snagit,Screen capture,/free-snagit-alternatives/,FALSE,Snagit,
+Raycast,Mac and PC utilities,/free-raycast-alternatives/,TRUE,Raycast,/logos/raycast.png
+Bartender,Mac and PC utilities,/free-bartender-alternatives/,TRUE,Bartender,/logos/bartender.png
+Logitech Options+,Mac and PC utilities,/free-logitech-options-plus-alternatives/,TRUE,Logitech Options,/logos/logitech.png
+DaisyDisk,Mac and PC utilities,/free-daisydisk-alternatives/,FALSE,DaisyDisk,/logos/daisydisk.png
+CleanMyMac,Mac and PC utilities,/free-cleanmymac-alternatives/,FALSE,CleanMyMac,
+ElevenLabs,AI voice,/free-elevenlabs-alternatives/,TRUE,ElevenLabs,/logos/elevenlabs.png
+Calendly,Business and productivity,/free-calendly-alternatives/,FALSE,Calendly,
+Linear,Business and productivity,/free-linear-alternatives/,FALSE,Linear,
+Jira,Business and productivity,/free-jira-alternatives/,FALSE,Jira,
+Trello,Business and productivity,/free-trello-alternatives/,FALSE,Trello,
+Todoist,Business and productivity,/free-todoist-alternatives/,FALSE,Todoist,
+Typeform,Business and productivity,/free-typeform-alternatives/,FALSE,Typeform,
+AutoCAD,Pro tools,/free-autocad-alternatives/,FALSE,AutoCAD,
+Pro Tools,Pro tools,/free-pro-tools-alternatives/,FALSE,Pro Tools,
+Postman,Pro tools,/free-postman-alternatives/,FALSE,Postman,

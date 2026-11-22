@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import AppCard from '../components/AppCard.astro';
+import { SITE } from '../lib/site';
+import { visibleApps, appByName, paidWithPages } from '../lib/data';
+
+// Facts from the build brief, section 2. Each carries its source. Checked 22 Nov 2026.
+const facts = [
+  { date: '30 Sep–1 Oct 2026', text: 'ArtCraft (GitHub organisation storytold) creates the repositories for PhotoCraft (Photoshop), VectorCraft (Illustrator), FilmCraft (Premiere Pro), LightCraft (Lightroom), PdfCraft (Acrobat Pro), EffectCraft (After Effects) and DesignCraft (InDesign).', source: 'GitHub API, repository creation dates' },
+  { date: '3 Oct 2026', text: 'Brandon Thomas posts that he has made replacements for seven Adobe apps in Rust, and that they are open source.', source: 'Digital Trends, 10 Oct 2026', url: 'https://www.digitaltrends.com/computing/artcraft-free-adobe-clones-have-promise-but-are-they-ready/' },
+  { date: 'Why', text: 'Thomas says he had been hit by Adobe’s cancellation fee one too many times.', source: 'The Watchtower, 17 Oct 2026', url: 'https://joshifyed.com/watchtower/artcraft-adobe-clones-claude' },
+  { date: 'How', text: 'Built with Claude Opus 5.5, in Rust. Thomas said the team uses “vanilla Claude Code”.', source: 'Gizmodo, 7 Oct 2026', url: 'https://gizmodo.com/someone-vibe-coded-a-free-knockoff-of-adobe-creative-suite-2000823322' },
+  { date: '7 Oct 2026', text: 'Word, Excel and PowerPoint stand-ins follow: WordCraft, GridCraft and DeckCraft, plus CADCraft for AutoCAD and SoundCraft for Pro Tools.', source: 'GitHub API, repository creation dates' },
+  { date: '7 Oct 2026', text: 'Gizmodo’s hands-on: PhotoCraft “feels like using glitchy, but real, Photoshop”.', source: 'Gizmodo, 7 Oct 2026', url: 'https://gizmodo.com/someone-vibe-coded-a-free-knockoff-of-adobe-creative-suite-2000823322' },
+  { date: 'Honest status', text: 'PhotoCraft’s own README says it is not yet a Photoshop replacement for daily professional work. Thomas calls the apps “super early alpha”. WordCraft reports about 60% parity by its own count.', source: 'PhotoCraft README; Digital Trends; WordCraft repository' },
+  { date: '4 Nov 2026', text: 'An outside code analysis scored the seven Adobe rebuilds 1.6–1.9 out of 5 for maintainability, against a market average of 3.', source: 'Software Improvement Group, 4 Nov 2026', url: 'https://www.softwareimprovementgroup.com/blog/artcraft-adobe-clone-ai-code-quality/' },
+  { date: '22 Nov 2026', text: 'Together the ten ArtCraft apps have 195,124 GitHub stars. PhotoCraft alone has 80,984.', source: 'GitHub API, 22 Nov 2026' },
+];
+const craft = ['PhotoCraft', 'FilmCraft', 'LightCraft', 'WordCraft', 'GridCraft', 'PdfCraft'].map((n) => appByName(n)).filter((a) => a?.visible);
+const storyLinks = paidWithPages.filter((p) => ['Photoshop', 'Premiere Pro', 'Word', 'Excel'].includes(p.name));
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: 'How AI agents rebuilt Adobe and Office for free',
+  datePublished: '2026-11-22', dateModified: '2026-11-22',
+  author: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
+  mainEntityOfPage: SITE.url + '/story/',
+}];
+---
+<Base
+  title="The Story: How AI Agents Rebuilt Adobe and Office for Free"
+  description="In October 2026 one developer and an AI coding agent rebuilt seven Adobe apps and Microsoft Office as free, open-source software. What happened, with sources."
+  jsonld={jsonld}
+  crumbs={[{ name: 'Home', url: '/' }, { name: 'The story', url: '/story/' }]}
+  ogImage={craft[0]?.shot}
+  current="/story/"
+>
+  <article class="wrap" style="padding-bottom:64px">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">The story</span></nav>
+    <p class="mono eyebrow">The story · Oct–Nov 2026</p>
+    <h1 class="h1 sm" style="max-width:16em">Adobe and Office, rebuilt for free in weeks.</h1>
+    <p class="lede">In autumn 2026, one developer and an AI coding agent rebuilt most of Adobe’s line-up and the core of Microsoft Office as free, open-source apps. They’re not perfect one-to-one clones and they don’t have every feature. For people who only need the basics (resize, crop, layers, a simple edit, a letter, a spreadsheet) they may already be enough, and they’re free.</p>
+    <p class="mono faint" style="margin:16px 0 0">Published 22 Nov 2026 · Every fact below carries its source</p>
+
+    <ol style="list-style:none;margin:48px 0 0;padding:0;max-width:880px">
+      {facts.map((f) => (
+        <li style="display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding:18px 0;border-top:1px solid var(--line)">
+          <span class="mono muted">{f.date}</span>
+          <span>{f.text}<span class="mono faint small" style="display:block;margin-top:6px">{f.url ? <a href={f.url} rel="nofollow noopener" class="faint">{f.source} ↗</a> : f.source}</span></span>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="h2" style="margin:56px 0 12px">It isn’t only ArtCraft</h2>
+    <p style="margin:0;max-width:46em;color:var(--ink-2)">ArtCraft is the headline, but this site already lists {visibleApps.length} apps from many makers: free alternatives to CapCut, Wispr Flow, CleanShot X, Granola and more. That something like this can now be built in weeks is why the site exists.</p>
+
+    {craft.length > 0 && (
+      <>
+        <h2 class="h2" style="margin:56px 0 20px">The ArtCraft apps</h2>
+        <div class="grid3" style="row-gap:40px;flex-wrap:wrap">{craft.map((a) => <AppCard app={a!} />)}</div>
+      </>
+    )}
+    {storyLinks.length > 0 && <p style="margin:48px 0 0;display:flex;gap:24px;flex-wrap:wrap">{storyLinks.map((p) => <a href={p.url} class="link-accent">Free {p.name} alternatives</a>)}</p>}
+  </article>
+</Base>

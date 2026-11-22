@@ -1,0 +1,133 @@
+---
+import '../styles/global.css';
+import { SITE, SECTIONS, NAV, sectionSlug } from '../lib/site';
+import { PREVIEW, visibleApps, DATA_DATE, fmtDate, paidWithPages, sectionsWithPaid } from '../lib/data';
+
+interface Crumb { name: string; url: string }
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  jsonld?: object[];
+  crumbs?: Crumb[];
+  ogImage?: string | null;
+  current?: string;
+}
+const { title, description, noindex = false, jsonld = [], crumbs, ogImage, current } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const robots = PREVIEW || noindex ? 'noindex, follow' : 'index, follow';
+const crumbLd = crumbs?.length
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.url, SITE.url).href })),
+    }]
+  : [];
+const ld = [...jsonld, ...crumbLd];
+const og = ogImage ? new URL(ogImage, SITE.url).href : null;
+const liveSections = new Set(sectionsWithPaid().map((s) => s.name));
+const nav = NAV.filter((n) => liveSections.has(n));
+const popular = paidWithPages.slice().sort((a, b) => b.apps.length - a.apps.length).slice(0, 4);
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={robots} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  {og && <meta property="og:image" content={og} />}
+  <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/json" href="/data/apps.json" title="All apps (JSON)" />
+  {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {PREVIEW && (
+    <div class="mono" style="background:#111;color:#fff;text-align:center;padding:6px 12px">
+      Preview build: drafts are shown and nothing here is indexed by search engines.
+    </div>
+  )}
+  <div class="utility">
+    <div class="wrap">
+      <span class="mono">{visibleApps.length} free apps listed · Updated {fmtDate(DATA_DATE)}</span>
+      <nav class="mono" aria-label="Utility">
+        <a href="/data/apps.json">Open data (JSON)</a>
+        <a href={SITE.suggestUrl}>Suggest an app</a>
+      </nav>
+    </div>
+  </div>
+  <header class="wrap site-header">
+    <a href="/" class="brand" aria-label="agenticalternatives.to home"><b>agentic</b><span>alternatives</span><i>.to</i></a>
+    <nav class="navlinks" aria-label="Categories">
+      {nav.map((n) => {
+        const s = SECTIONS.find((x) => x.name === n)!;
+        const href = `/category/${sectionSlug(n)}/`;
+        return <a href={href} aria-current={current === href ? 'page' : undefined}>{s.nav}</a>;
+      })}
+      <a href="/story/" aria-current={current === '/story/' ? 'page' : undefined}>The story</a>
+    </nav>
+    <form class="search" role="search" action="/alternatives/" method="get">
+      <label for="q" class="sr-only">Search a paid app</label>
+      <input id="q" name="q" type="search" placeholder="Search a paid app" autocomplete="off" />
+    </form>
+  </header>
+  <main id="main">
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <div class="wrap" style="padding-top:48px;padding-bottom:40px">
+      <div class="foot">
+        <div>
+          <a href="/" class="brand" style="font-size:18px"><b>agentic</b><span>alternatives</span><i>.to</i></a>
+          <p style="margin:12px 0 0;color:var(--ink-3);font-size:14px;line-height:22px;max-width:26em">{SITE.tagline}</p>
+        </div>
+        <div>
+          <p class="mono faint" style="margin:0 0 12px">Popular</p>
+          <p class="links">{popular.map((p) => <><a href={p.url}>Free {p.name} alternatives</a><br /></>)}</p>
+        </div>
+        <div>
+          <p class="mono faint" style="margin:0 0 12px">Categories</p>
+          <p class="links">{nav.slice(0, 4).map((n) => <><a href={`/category/${sectionSlug(n)}/`}>{n}</a><br /></>)}</p>
+        </div>
+        <div>
+          <p class="mono faint" style="margin:0 0 12px">Site</p>
+          <p class="links"><a href="/story/">The story</a><br /><a href="/alternatives/">All paid apps, A–Z</a><br /><a href="/rejected/">Apps we didn't list</a><br /><a href={SITE.suggestUrl}>Suggest an app</a></p>
+        </div>
+        <div>
+          <p class="mono faint" style="margin:0 0 12px">Data</p>
+          <p class="links"><a href="/data/apps.json">apps.json</a><br /><a href="/data/apps.csv">apps.csv</a></p>
+        </div>
+      </div>
+      <p class="mono small faint" style="margin:40px 0 0;padding-top:16px;border-top:1px solid #dadada">
+        Screenshots belong to their projects. Trademarks and app icons belong to their owners, and are used only to name the product. Not affiliated with or endorsed by any of them. Ratings summarise published reviews and the makers' own notes.
+      </p>
+    </div>
+  </footer>
+  <script>
+    // Platform switch: hides cards that don't list the chosen platform. Without JS everything shows.
+    const KEY = 'aa-platform';
+    function apply(p: string) {
+      document.querySelectorAll<HTMLElement>('[data-platforms]').forEach((el) => {
+        const list = (el.dataset.platforms || '').split(',');
+        el.classList.toggle('is-hidden', p !== 'All' && !list.includes(p));
+      });
+      document.querySelectorAll<HTMLButtonElement>('.switch button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === p)));
+      document.querySelectorAll<HTMLElement>('[data-platform-note]').forEach((el) => { el.hidden = p === 'All'; el.textContent = `Showing apps that run on ${p}.`; });
+    }
+    const saved = localStorage.getItem(KEY) || 'All';
+    if (document.querySelector('.switch')) apply(saved);
+    document.querySelectorAll<HTMLButtonElement>('.switch button').forEach((b) =>
+      b.addEventListener('click', () => { const p = b.dataset.p || 'All'; localStorage.setItem(KEY, p); apply(p); }),
+    );
+  </script>
+</body>
+</html>

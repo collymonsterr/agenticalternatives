@@ -1,0 +1,13 @@
+---
+import Shot from './Shot.astro';
+import { metaLine, type App } from '../lib/data';
+interface Props { app: App; sub?: string }
+const { app, sub } = Astro.props;
+const instead = sub ?? `Instead of ${app.paid.map((p) => p.name).join(', ') || app.replacesText}`;
+---
+<a href={app.url} style="display:block" data-platforms={app.platforms.join(',')}>
+  <Shot app={app} />
+  <span class="card-name">{app.name}</span>
+  <span class="card-sub">{instead}</span>
+  <span class="card-meta mono">{metaLine(app)}{app.rating && ` · ${app.rating}`}</span>
+</a>

@@ -1,0 +1,57 @@
+# Nightly: pull the Google Sheet, fetch GitHub signals, validate, build, deploy.
+# Secrets needed: GOOGLE_SERVICE_ACCOUNT_JSON, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+name: Nightly sync and deploy
+on:
+  schedule:
+    - cron: '30 3 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: deploy, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Pull the sheet
+        run: npm run sync
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      - name: Fetch GitHub signals
+        run: npm run signals
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      - name: Fetch new screenshots
+        run: npm run shots
+      - name: Work out which pages really changed
+        run: npm run lastmod
+      - name: Check the data
+        id: validate
+        run: npm run validate 2>&1 | tee validate.txt
+      - name: Open an issue if the data is broken
+        if: failure() && steps.validate.outcome == 'failure'
+        run: gh issue create --title "Sheet check failed $(date +%F)" --body-file validate.txt
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: Report things to check
+        if: hashFiles('data/signals-issues.txt') != ''
+        run: gh issue create --title "Signals to check $(date +%F)" --body-file data/signals-issues.txt
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' }
+      - name: Commit data changes
+        run: |
+          git config user.name "agenticalternatives-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data public/shots
+          git diff --cached --quiet || git commit -m "Nightly data sync $(date +%F)"
+          git push
+      - run: npm run build
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=agenticalternatives --branch=main

@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects. Add a 301 here when an app is renamed or removed,
+# pointing at its paid-app page, e.g.:
+# /apps/old-name/  /free-capcut-alternatives/  301

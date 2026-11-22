@@ -1,0 +1,11 @@
+---
+import { RATING_STEPS, type App } from '../lib/data';
+interface Props { app: App; long?: boolean }
+const { app, long = false } = Astro.props;
+const steps = app.rating ? RATING_STEPS[app.rating] : 0;
+const n = app.reviews.length;
+---
+<span class="badge mono">
+  <span class="meter" aria-hidden="true">{[1, 2, 3, 4, 5].map((i) => <span class={i <= steps ? 'on' : ''} />)}</span>
+  {app.rating ?? 'Not rated yet'}{long && app.rating && n > 0 && <span class="faint">· from {n} {n === 1 ? 'source' : 'sources'}</span>}
+</span>

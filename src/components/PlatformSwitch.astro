@@ -1,0 +1,10 @@
+---
+const options = ['All', 'Mac', 'Windows', 'Linux', 'Browser'];
+---
+<div role="group" aria-label="Show apps that run on">
+  <p class="mono muted" style="margin:0 0 10px">Show apps that run on</p>
+  <div class="switch">
+    {options.map((p) => <button type="button" data-p={p} aria-pressed={p === 'All' ? 'true' : 'false'}>{p}</button>)}
+  </div>
+  <p class="mono faint" data-platform-note hidden style="margin:8px 0 0"></p>
+</div>

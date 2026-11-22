@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { paidWithPages, visibleApps } from '../lib/data';
+const paid = [...paidWithPages].sort((a, b) => a.name.localeCompare(b.name));
+const apps = [...visibleApps].sort((a, b) => a.name.localeCompare(b.name));
+---
+<Base
+  title="Free Alternatives to Paid Apps, A–Z"
+  description={`Every paid app we list free, open-source alternatives for, from A to Z: ${paid.slice(0, 6).map((p) => p.name).join(', ')} and more.`}
+  crumbs={[{ name: 'Home', url: '/' }, { name: 'All paid apps, A–Z', url: '/alternatives/' }]}
+>
+  <section class="wrap" style="padding-bottom:64px">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">All paid apps, A–Z</span></nav>
+    <h1 class="h1 sm">Free alternatives, A–Z</h1>
+    <p class="lede">{paid.length} paid apps, {apps.length} free alternatives.</p>
+    <p class="mono faint" id="result-note" hidden style="margin:16px 0 0"></p>
+
+    <h2 class="h2" style="margin:40px 0 12px">Paid apps</h2>
+    <ul class="az" id="paid-list">
+      {paid.map((p) => (
+        <li data-name={p.name.toLowerCase()}><a href={p.url} style="font-weight:600">Free {p.name} alternatives</a> <span class="mono faint">{p.apps.length}</span></li>
+      ))}
+    </ul>
+
+    <h2 class="h2" style="margin:48px 0 12px">Free apps</h2>
+    <ul class="az" id="app-list">
+      {apps.map((a) => (
+        <li data-name={`${a.name} ${a.replacesText}`.toLowerCase()}><a href={a.url} style="font-weight:600">{a.name}</a> <span class="mono faint small">for {a.paid.map((p) => p.name).join(', ') || a.replacesText}</span></li>
+      ))}
+    </ul>
+  </section>
+  <script>
+    // Filters both lists when arriving from the header search (?q=). Without JS the full list shows.
+    const q = (new URLSearchParams(location.search).get('q') || '').trim().toLowerCase();
+    if (q) {
+      const input = document.getElementById('q') as HTMLInputElement | null;
+      if (input) input.value = q;
+      let shown = 0;
+      document.querySelectorAll<HTMLLIElement>('.az li').forEach((li) => {
+        const hit = (li.dataset.name || '').includes(q);
+        li.hidden = !hit;
+        if (hit) shown++;
+      });
+      const note = document.getElementById('result-note')!;
+      note.hidden = false;
+      note.textContent = shown ? `${shown} matches for “${q}”.` : `Nothing matches “${q}” yet. Suggest it using the link at the top of the page.`;
+      const paidHits = [...document.querySelectorAll<HTMLLIElement>('#paid-list li')].filter((li) => !li.hidden);
+      if (paidHits.length === 1 && (paidHits[0].dataset.name === q)) location.replace(paidHits[0].querySelector('a')!.href);
+    }
+  </script>
+</Base>

@@ -1,0 +1,17 @@
+# Cloudflare Pages headers.
+# Preview deployments must never be indexed (brief section 8).
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/shots/*
+  Cache-Control: public, max-age=604800
+/logos/*
+  Cache-Control: public, max-age=604800
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

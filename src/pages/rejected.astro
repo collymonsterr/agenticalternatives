@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { excludedApps } from '../lib/data';
+const list = [...excludedApps].sort((a, b) => a.name.localeCompare(b.name));
+---
+<Base
+  title="Apps We Didn't List, and Why"
+  description={`${list.length} apps we looked at and left out: not AI-built, not free, too old, abandoned or not a real alternative. The reason for each.`}
+  crumbs={[{ name: 'Home', url: '/' }, { name: "Apps we didn't list", url: '/rejected/' }]}
+>
+  <section class="wrap" style="padding-bottom:64px">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Apps we didn't list</span></nav>
+    <h1 class="h1 sm">Apps we didn't list, and why</h1>
+    <p class="lede">We only list free, open-source apps released since 2023 with real evidence they were built with AI coding agents. These didn't make it.</p>
+    <table class="glance" style="margin-top:40px">
+      <thead><tr><th scope="col">App</th><th scope="col">Instead of</th><th scope="col">Why not listed</th></tr></thead>
+      <tbody>
+        {list.map((a) => (
+          <tr>
+            <td style="font-weight:650">{a.repo ? <a href={a.repo} rel="nofollow noopener">{a.name}</a> : a.name}</td>
+            <td>{a.replacesText}</td>
+            <td style="color:var(--ink-2)">{a.note || 'Did not meet the listing rules.'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+</Base>

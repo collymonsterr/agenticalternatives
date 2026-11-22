@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppCard from '../../components/AppCard.astro';
+import PlatformSwitch from '../../components/PlatformSwitch.astro';
+import { SITE, sectionSlug } from '../../lib/site';
+import { sectionsWithPaid, appsInSection, fmtDate, DATA_DATE } from '../../lib/data';
+
+export function getStaticPaths() {
+  return sectionsWithPaid().map((s) => ({ params: { section: sectionSlug(s.name) }, props: { s } }));
+}
+const { s } = Astro.props as { s: ReturnType<typeof sectionsWithPaid>[number] };
+const apps = appsInSection(s.name);
+const url = `/category/${sectionSlug(s.name)}/`;
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: `Free ${s.name.toLowerCase()} apps`, url: new URL(url, SITE.url).href,
+  mainEntity: { '@type': 'ItemList', numberOfItems: apps.length, itemListElement: apps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(a.url, SITE.url).href, name: a.name })) },
+}];
+---
+<Base
+  title={`Free ${s.name} Apps: ${apps.length} Open-Source Alternatives`}
+  description={`${apps.length} free, open-source ${s.name.toLowerCase()} apps (${s.sub}) that replace ${s.paid.map((p) => p.name).join(', ')}. Updated ${fmtDate(DATA_DATE)}.`.slice(0, 160)}
+  jsonld={jsonld}
+  crumbs={[{ name: 'Home', url: '/' }, { name: s.name, url }]}
+  noindex={!s.paid.some((p) => p.indexable)}
+  current={url}
+>
+  <section class="wrap" style="padding-bottom:40px">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{s.name}</span></nav>
+    <h1 class="h1 sm">Free {s.name.toLowerCase()} apps</h1>
+    <p class="lede">{apps.length} free, open-source apps for {s.sub}, replacing {s.paid.map((p) => p.name).join(', ')}.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+      {s.paid.map((p) => (
+        <a href={p.url} class="badge" style="padding:8px 12px">
+          {p.logo && <img src={p.logo} alt="" width="22" height="22" style="border-radius:5px" />}
+          <span>Free {p.name} alternatives</span><span class="mono faint">{p.apps.length}</span>
+        </a>
+      ))}
+    </div>
+    <div style="margin-top:28px"><PlatformSwitch /></div>
+  </section>
+  <section class="wrap" style="padding-bottom:64px">
+    <div class="section-head"><h2 class="h2">All {apps.length} apps</h2></div>
+    <div class="grid4" style="row-gap:40px;flex-wrap:wrap">{apps.map((a) => <AppCard app={a} />)}</div>
+  </section>
+</Base>

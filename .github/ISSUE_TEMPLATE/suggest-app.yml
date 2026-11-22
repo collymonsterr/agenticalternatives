@@ -1,0 +1,20 @@
+name: Suggest an app
+description: A free, open-source app built with AI coding agents that replaces a paid one.
+title: "Suggestion: "
+labels: [suggestion]
+body:
+  - type: input
+    id: name
+    attributes: { label: App name }
+    validations: { required: true }
+  - type: input
+    id: repo
+    attributes: { label: GitHub repo or website }
+    validations: { required: true }
+  - type: input
+    id: replaces
+    attributes: { label: Which paid app does it replace? }
+    validations: { required: true }
+  - type: textarea
+    id: ai
+    attributes: { label: How was AI used to build it? (links help) }
