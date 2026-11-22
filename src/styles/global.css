@@ -87,11 +87,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 
 /* logo wall */
 .cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; grid-auto-flow: dense; }
-.cat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 22px; }
+.cat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 18px 22px; }
 .cat.wide, .cat.cta { grid-column: span 2; }
 .cathead { display: flex; flex-direction: column; gap: 2px; }
 .cathead h3 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 700; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 14px 10px; margin-top: 18px; }
+.tiles { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 112px)); gap: 14px 8px; margin-top: 18px; }
 .cat.cta { background: var(--ink); border-color: var(--ink); color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .cat.cta h3 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; }
 .cat.cta p { margin: 0; display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; }
@@ -168,7 +168,6 @@ table.glance td.num { font-family: var(--mono); font-size: 13px; white-space: no
   .h1.sm { font-size: 38px; line-height: 42px; }
   .cats { gap: 12px; }
   .cat { padding: 18px 16px 20px; }
-  .tiles { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
   .legend-items { grid-template-columns: 1fr; }
   .grid4, .grid3 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 8px; }
   .grid4 > *, .grid3 > * { flex: 0 0 80%; scroll-snap-align: start; }
@@ -189,5 +188,6 @@ table.glance td.num { font-family: var(--mono); font-size: 13px; white-space: no
 @media (max-width: 640px) {
   .cats { grid-template-columns: 1fr; }
   .cat.wide, .cat.cta { grid-column: auto; }
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
