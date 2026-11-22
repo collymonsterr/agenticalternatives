@@ -71,9 +71,13 @@ const labels = Object.keys(RATING_STEPS) as RatingLabel[];
         <div class="cats">
           {wall.map((s) => (
             <div class="cat">
-              <div class="cathead"><h3><a href={`/category/${sectionSlug(s.name)}/`}>{s.name}</a></h3><span class="mono faint small">{s.sub}</span></div>
+              <div class="cathead">
+                <h3><a href={`/category/${sectionSlug(s.name)}/`}>{s.name}</a></h3>
+                <span class="mono faint small">{s.sub}</span>
+                <a href={`/category/${sectionSlug(s.name)}/`} class="all mono accent">See all →</a>
+              </div>
               <div class="tiles">
-                {s.paid.slice(0, 5).map((p) => (
+                {s.paid.slice(0, 7).map((p) => (
                   <a href={p.url} class="tile">
                     <span class="frame">{p.logo ? <img src={p.logo} alt="" width="52" height="52" loading="lazy" /> : <span class="initial">{p.name[0]}</span>}</span>
                     <span class="tile-name">{p.name}</span>
