@@ -26,7 +26,7 @@ const shortAnswer =
   `${n} free, open-source ${n === 1 ? 'app replaces' : 'apps replace'} ${p.name}. ` +
   (top
     ? topRated
-      ? `${top.name} is the best place to start (${top.rating.toLowerCase()}, based on reviews)${others.length ? `, with ${others.join(' and ')} as other options` : ''}. `
+      ? `The highest rated is ${top.name} (${top.rating.toLowerCase()}, based on reviews)${others.length ? `, with ${others.join(' and ')} as ${others.length === 1 ? 'another option' : 'other options'}` : ''}. `
       : `They include ${[top.name, ...others].join(', ').replace(/, ([^,]*)$/, ' and $1')}. `
     : '') +
   (otherPlatforms.length ? `Between them they run on ${andList(otherPlatforms.map((x) => (x === 'Browser' ? 'the web' : x)))}.` : '');
@@ -73,7 +73,7 @@ const jsonld = [{
       {top && (
         <figure style="margin:0">
           <a href={top.url}><Shot app={top} eager sizes="(max-width: 900px) 100vw, 45vw" /></a>
-          <figcaption class="mono caption">{topRated ? 'Top pick' : 'Featured'}: {top.name}{top.shotCredit && `, screenshot via ${top.shotCredit}`}</figcaption>
+          <figcaption class="mono caption">{topRated ? 'Highest rated' : 'Featured'}: {top.name}{top.shotCredit && `, screenshot via ${top.shotCredit}`}</figcaption>
         </figure>
       )}
     </div>
