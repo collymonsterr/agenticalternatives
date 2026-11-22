@@ -28,6 +28,8 @@ Text cells use one item per line:
 
 `.github/workflows/nightly.yml` runs sync → signals → shots → lastmod → validate, commits the data changes, and opens an issue if the sheet has a problem. Cloudflare Pages is connected to this repo and builds every push to `main` (build command `npm run build`, output `dist`, `NODE_VERSION=22.22.0`), so the nightly commit is what deploys.
 
+For now the Cloudflare project has `PREVIEW=1` set (Settings → Variables and secrets), so the live site shows drafts with an "Early preview" banner, every page is noindex and robots.txt blocks crawlers. Delete that variable when rows are published and the site should go into Google.
+
 Repository secret: `GOOGLE_SERVICE_ACCOUNT_JSON`, a Google Cloud service account key. Share the sheet with its email as Editor so it can fill the grey columns. Until it is set, the sheet pull is skipped and the committed CSVs are used.
 
 Node 22.22 or later. Astro is pinned to 7.4.1, the newest release that supports Node 22.22; newer releases need Node 22.23.4.
