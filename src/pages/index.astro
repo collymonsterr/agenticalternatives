@@ -70,23 +70,26 @@ const labels = Object.keys(RATING_STEPS) as RatingLabel[];
         </div>
         <div class="cats">
           {wall.map((s) => (
-            <div class="cat">
+            <div class:list={['cat', { wide: s.paid.length >= 4 }]}>
               <div class="cathead">
                 <h3><a href={`/category/${sectionSlug(s.name)}/`}>{s.name}</a></h3>
                 <span class="mono faint small">{s.sub}</span>
-                <a href={`/category/${sectionSlug(s.name)}/`} class="all mono accent">See all →</a>
               </div>
               <div class="tiles">
-                {s.paid.slice(0, 7).map((p) => (
-                  <a href={p.url} class="tile">
+                {s.paid.slice(0, 5).map((p) => (
+                  <a href={p.url} class="tile" aria-label={`${p.name}: ${p.apps.length} free ${p.apps.length === 1 ? 'alternative' : 'alternatives'}`}>
                     <span class="frame">{p.logo ? <img src={p.logo} alt="" width="52" height="52" loading="lazy" /> : <span class="initial">{p.name[0]}</span>}</span>
                     <span class="tile-name">{p.name}</span>
-                    <span class="tile-count mono">{p.apps.length} free {p.apps.length === 1 ? 'option' : 'options'}</span>
+                    <span class="tile-count mono">{p.apps.length} free</span>
                   </a>
                 ))}
               </div>
             </div>
           ))}
+          <div class="cat cta">
+            <h3>Pay for something else?</h3>
+            <p class="mono"><a href="/alternatives/">All paid apps, A–Z →</a><a href={SITE.suggestUrl} rel="noopener">Suggest an app →</a></p>
+          </div>
         </div>
         <p class="mono small faint" style="margin:40px 0 0">Counts as of {fmtDate(DATA_DATE)}. App icons belong to their makers and are shown only to name the product.</p>
       </div>
