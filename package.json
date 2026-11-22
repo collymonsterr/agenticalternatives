@@ -11,7 +11,8 @@
     "signals": "node scripts/fetch-signals.mjs",
     "shots": "node scripts/fetch-shots.mjs",
     "validate": "node scripts/validate.mjs",
-    "lastmod": "node scripts/lastmod.mjs"
+    "lastmod": "node scripts/lastmod.mjs",
+    "og": "node scripts/og-cards.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

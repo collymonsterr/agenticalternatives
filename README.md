@@ -39,3 +39,13 @@ For now the Cloudflare project has `PREVIEW=1` set (Settings → Variables and s
 Repository secret: `GOOGLE_SERVICE_ACCOUNT_JSON`, a Google Cloud service account key. Share the sheet with its email as Editor so it can fill the grey columns. Until it is set, the sheet pull is skipped and the committed CSVs are used.
 
 Node 22.22 or later. Astro is pinned to 7.4.1, the newest release that supports Node 22.22; newer releases need Node 22.23.4.
+
+## Share cards (link previews)
+
+Every page has a 1200×630 JPG share card in `public/og/` (used for X, LinkedIn, Slack, WhatsApp and iMessage previews).
+After data or screenshot changes, run:
+
+    npm run build:preview && npm run og
+
+`npm run og` renders only cards whose content changed (`--force` redoes all), using headless Google Chrome and the site's own fonts.
+Pages without a card fall back to `home.jpg`. In preview mode `robots.txt` still blocks search engines but lets link-preview bots in.

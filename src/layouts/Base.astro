@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE, SECTIONS, NAV, sectionSlug } from '../lib/site';
+import { ogImageFor } from '../lib/og';
 import { PREVIEW, visibleApps, DATA_DATE, fmtDate, paidWithPages, sectionsWithPaid } from '../lib/data';
 
 interface Crumb { name: string; url: string }
@@ -24,7 +25,9 @@ const crumbLd = crumbs?.length
     }]
   : [];
 const ld = [...jsonld, ...crumbLd];
-const og = ogImage ? new URL(ogImage, SITE.url).href : null;
+const ogPath = ogImageFor(Astro.url.pathname, ogImage);
+const og = ogPath ? new URL(ogPath, SITE.url).href : null;
+const ogCard = !!ogPath?.startsWith('/og/');
 const liveSections = new Set(sectionsWithPaid().map((s) => s.name));
 const nav = NAV.filter((n) => liveSections.has(n));
 const popular = paidWithPages.slice().sort((a, b) => b.apps.length - a.apps.length).slice(0, 4);
@@ -44,7 +47,14 @@ const popular = paidWithPages.slice().sort((a, b) => b.apps.length - a.apps.leng
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   {og && <meta property="og:image" content={og} />}
+  {og && ogCard && <meta property="og:image:type" content="image/jpeg" />}
+  {og && ogCard && <meta property="og:image:width" content="1200" />}
+  {og && ogCard && <meta property="og:image:height" content="630" />}
+  {og && <meta property="og:image:alt" content={title} />}
   <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  {og && <meta name="twitter:image" content={og} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/json" href="/data/apps.json" title="All apps (JSON)" />
   {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
