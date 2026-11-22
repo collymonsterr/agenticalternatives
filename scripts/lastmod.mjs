@@ -8,6 +8,8 @@ import { parse } from 'csv-parse/sync';
 import { assignSlugs } from './lib.mjs';
 
 const FIELDS = ['Status', 'Publish', 'Rating', 'Replaces', 'Platform', 'Website', 'GitHub repo', 'Summary (draft)', 'What you get (draft)', 'What you give up (draft)', 'Review sources', 'Licence'];
+// Added later: only hashed when filled, so adding the columns didn't move every app's date.
+const EXTRA = ['Gallery', 'Setup needed'];
 const today = process.env.LASTMOD_DATE || new Date().toISOString().slice(0, 10);
 const file = 'data/lastmod.json';
 const prev = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { apps: {} };
@@ -21,7 +23,7 @@ rows.forEach((r, i) => {
   const slug = slugs[i];
   const release = signals[slug]?.latestRelease ?? r['Latest release'] ?? '';
   const shot = existsSync(`public/shots/${slug}.webp`) ? 'shot' : '';
-  const hash = createHash('sha1').update(JSON.stringify([...FIELDS.map((f) => r[f] ?? ''), release, shot])).digest('hex').slice(0, 12);
+  const hash = createHash('sha1').update(JSON.stringify([...FIELDS.map((f) => r[f] ?? ''), release, shot, ...EXTRA.filter((f) => r[f]).map((f) => [f, r[f]])])).digest('hex').slice(0, 12);
   const before = prev.apps[slug];
   if (before && before.hash === hash) apps[slug] = before;
   else { apps[slug] = { hash, date: today }; changed++; }

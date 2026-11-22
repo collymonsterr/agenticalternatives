@@ -2,6 +2,7 @@
 // typed objects for the pages. All publish and index rules live here.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const ROOT = process.cwd();
 import { parse } from 'csv-parse/sync';
@@ -10,12 +11,13 @@ import { SECTIONS, sectionSlug } from './site';
 /** PREVIEW=1 shows drafts (marked noindex) so the site can be reviewed before anything is published. */
 export const PREVIEW = process.env.PREVIEW === '1';
 
-export type RatingLabel = 'Daily driver' | 'Basics done' | 'For the odd job';
-export const RATING_STEPS: Record<RatingLabel, number> = { 'Daily driver': 4, 'Basics done': 3, 'For the odd job': 2 };
+export type RatingLabel = 'Daily driver' | 'Basics done' | 'For the odd job' | 'Not enough evidence';
+export const RATING_STEPS: Record<RatingLabel, number> = { 'Daily driver': 4, 'Basics done': 3, 'For the odd job': 2, 'Not enough evidence': 0 };
 export const RATING_TEXT: Record<RatingLabel, string> = {
-  'Daily driver': 'Reviewers say it can replace the paid app for everyday work.',
-  'Basics done': 'The core features work. Expect gaps and rough edges.',
-  'For the odd job': 'Fine for occasional use. Early or limited.',
+  'Daily driver': 'Several recent, independent users report using it for everyday work, with no recurring blocker found.',
+  'Basics done': 'Credible reports say the main job works, with real gaps.',
+  'For the odd job': 'Useful for a narrow job, but rough or limited.',
+  'Not enough evidence': "Looked into, but there isn't enough independent feedback yet to judge.",
 };
 
 export type Platform = 'Mac' | 'Windows' | 'Linux' | 'Browser';
@@ -23,6 +25,21 @@ export const PLATFORMS: Platform[] = ['Mac', 'Windows', 'Linux', 'Browser'];
 
 export interface Source { label: string; url?: string; quote?: string }
 export interface Point { text: string; source?: string }
+export interface GalleryImage { src: string; small: string; caption: string; credit: string }
+/** Pixel width of a WebP file (sharp writes VP8 or VP8X), or 0 if unknown. */
+function webpWidth(file: string): number {
+  try {
+    const b = readFileSync(file).subarray(0, 30);
+    const kind = b.toString('ascii', 12, 16);
+    if (kind === 'VP8X') return 1 + b.readUIntLE(24, 3);
+    if (kind === 'VP8 ') return b.readUInt16LE(26) & 0x3fff;
+    if (kind === 'VP8L') return 1 + (((b[22] & 0x3f) << 8) | b[21]);
+  } catch {}
+  return 0;
+}
+
+/** File name for a gallery image; scripts/fetch-shots.mjs uses the same rule. */
+export const galleryFile = (slug: string, url: string) => `${slug}-${createHash('sha1').update(url).digest('hex').slice(0, 10)}`;
 
 export interface App {
   slug: string;
@@ -54,6 +71,9 @@ export interface App {
   shot: string | null; // public path
   shotKind: 'product-ui' | 'banner' | null;
   shotCredit: string | null;
+  gallery: GalleryImage[];
+  setup: string;
+  lastReviewed: string | null;
   aiLevel: 'Strong' | 'Medium' | 'Weak' | null;
   aiSummary: string;
   note: string;
@@ -187,7 +207,17 @@ function load() {
       const repo = clean(r['GitHub repo']) || null;
       const quality = clean(r['Screenshot quality']).toLowerCase();
       const hasFile = existsSync(join(ROOT, 'public', 'shots', `${slug}.webp`));
-      const shotKind: App['shotKind'] = !hasFile ? null : quality.startsWith('marketing banner') ? 'banner' : 'product-ui';
+      const baseKind: App['shotKind'] = !hasFile ? null : quality.startsWith('marketing banner') ? 'banner' : 'product-ui';
+      const gallery: GalleryImage[] = lines(r['Gallery'])
+        .map((l) => l.split('|').map((x) => x.trim()))
+        .filter(([u]) => /^https?:\/\//.test(u) && u !== clean(r['Screenshot URL']))
+        .map(([u, caption = '', credit = '']) => ({ base: galleryFile(slug, u), caption, credit }))
+        .filter((g) => existsSync(join(ROOT, 'public', 'shots', 'gallery', `${g.base}.webp`)))
+        .map((g) => ({ src: `/shots/gallery/${g.base}.webp`, small: `/shots/gallery/${g.base}-800.webp`, caption: g.caption, credit: g.credit }));
+      // A real interface screenshot beats a banner or logo: promote the first gallery image,
+      // if it is big enough to fill the page-width slot without looking blown up.
+      const promote = baseKind !== 'product-ui' && gallery.length > 0 && webpWidth(join(ROOT, 'public', gallery[0].src)) >= 1400;
+      const shotKind: App['shotKind'] = promote ? 'product-ui' : baseKind;
       const ai = clean(r['AI build evidence']);
       const aiMatch = ai.match(/^(Strong|Medium|Weak)\s*[:.]?\s*(.*)$/s);
       const starsRaw = clean(r['GitHub stars']).replace(/,/g, '');
@@ -219,8 +249,11 @@ function load() {
         latestRelease: sig.latestRelease ?? (clean(r['Latest release']) || null),
         lastSynced: sig.fetchedOn ?? isoDate(r['Last synced']),
         lastmod: lastmod[slug]?.date ?? '2026-11-22',
-        shot: hasFile ? `/shots/${slug}.webp` : null,
+        shot: promote ? gallery[0].src : hasFile ? `/shots/${slug}.webp` : null,
         shotKind,
+        gallery: promote ? gallery.slice(1) : gallery,
+        setup: clean(r['Setup needed']),
+        lastReviewed: isoDate(r['Last reviewed']),
         shotCredit: repo ? repo.replace(/^https?:\/\/(www\.)?/, '') : clean(r['Website']).replace(/^https?:\/\/(www\.)?/, '') || null,
         aiLevel: (aiMatch?.[1] as App['aiLevel']) ?? null,
         aiSummary: ((t) => t.charAt(0).toUpperCase() + t.slice(1))(aiMatch ? aiMatch[2].trim() : ai),

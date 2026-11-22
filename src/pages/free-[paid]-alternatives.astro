@@ -4,7 +4,7 @@ import Shot from '../components/Shot.astro';
 import Rating from '../components/Rating.astro';
 import PlatformSwitch from '../components/PlatformSwitch.astro';
 import { SITE, ESTABLISHED, SECTIONS } from '../lib/site';
-import { paidWithPages, fmtDate, fmtNum, platformShort, metaLine, DATA_DATE, type PaidApp } from '../lib/data';
+import { RATING_STEPS, paidWithPages, fmtDate, fmtNum, platformShort, metaLine, DATA_DATE, type PaidApp } from '../lib/data';
 
 export function getStaticPaths() {
   return paidWithPages.map((p) => ({ params: { paid: p.slug }, props: { p } }));
@@ -20,11 +20,12 @@ const section = SECTIONS.find((s) => s.name === p.section);
 const year = p.lastmod.slice(0, 4);
 const catUrl = `/category/${p.sectionSlug}/`;
 
+const topRated = !!(top?.rating && RATING_STEPS[top.rating] > 0);
 const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const shortAnswer =
   `${n} free, open-source ${n === 1 ? 'app replaces' : 'apps replace'} ${p.name}. ` +
   (top
-    ? top.rating
+    ? topRated
       ? `${top.name} is the best place to start (${top.rating.toLowerCase()}, based on reviews)${others.length ? `, with ${others.join(' and ')} as other options` : ''}. `
       : `They include ${[top.name, ...others].join(', ').replace(/, ([^,]*)$/, ' and $1')}. `
     : '') +
@@ -72,7 +73,7 @@ const jsonld = [{
       {top && (
         <figure style="margin:0">
           <a href={top.url}><Shot app={top} eager sizes="(max-width: 900px) 100vw, 45vw" /></a>
-          <figcaption class="mono caption">{top.rating ? 'Top pick' : 'Featured'}: {top.name}{top.shotCredit && `, screenshot via ${top.shotCredit}`}</figcaption>
+          <figcaption class="mono caption">{topRated ? 'Top pick' : 'Featured'}: {top.name}{top.shotCredit && `, screenshot via ${top.shotCredit}`}</figcaption>
         </figure>
       )}
     </div>

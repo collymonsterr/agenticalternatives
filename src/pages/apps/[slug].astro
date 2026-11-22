@@ -67,6 +67,7 @@ const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
           {a.repo && <a href={a.repo} class:list={['btn', a.website && a.website !== a.repo ? 'ghost' : 'primary']} rel="nofollow noopener">View source on GitHub</a>}
         </div>
         <p class="mono muted" style="margin:16px 0 0">Free · {a.platformLabel || 'Platforms not listed'}</p>
+        {a.setup && <p style="margin:10px 0 0;font-size:15px;color:var(--ink-2)"><span class="mono faint">Setup:</span> {a.setup}</p>}
       </div>
       <aside aria-label="Facts">
         <dl class="facts">
@@ -91,6 +92,16 @@ const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
         <Shot app={a} eager alt={`${a.name}, a free alternative to ${paidNames}`} sizes="(max-width: 1280px) 100vw, 1200px" />
         <figcaption class="mono caption">Screenshot: {a.name}{a.shotCredit && `, via ${a.shotCredit}`}</figcaption>
       </figure>
+      {a.gallery.length > 0 && (
+        <div class="gallery" role="list" aria-label={`More ${a.name} screenshots`}>
+          {a.gallery.map((g) => (
+            <figure role="listitem">
+              <a href={g.src} target="_blank" rel="noopener"><img src={g.small} alt={g.caption || `${a.name} screenshot`} width="800" height="500" loading="lazy" decoding="async" /></a>
+              <figcaption class="mono">{g.caption}{g.credit && <span class="faint"> · {g.credit}</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
     </section>
   )}
 
@@ -198,7 +209,7 @@ const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
           {a.repo && <li><a href={a.repo} rel="nofollow noopener">{a.repoShort} ↗</a></li>}
           {a.website && a.website !== a.repo && <li><a href={a.website} rel="nofollow noopener">{host(a.website)} ↗</a></li>}
         </ul>
-        <p class="mono faint small" style="margin:8px 0 0">Stars, commits and releases from the GitHub API, {fmtDate(a.lastSynced ?? DATA_DATE)}.</p>
+        <p class="mono faint small" style="margin:8px 0 0">{a.lastReviewed && <>Reviews last gathered {fmtDate(a.lastReviewed)}. </>}Stars, commits and releases from the GitHub API, {fmtDate(a.lastSynced ?? DATA_DATE)}.</p>
       </div>
       <a href={SITE.correctionUrl(a.slug)} class="mono accent">Spotted something wrong? Tell us →</a>
     </div>

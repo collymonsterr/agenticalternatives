@@ -126,7 +126,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 
 .recent { display: grid; grid-template-columns: 120px minmax(0, 1.4fr) minmax(0, 1.6fr) minmax(0, 1fr) 110px; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
 .legend { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; margin-top: 56px; padding-top: 32px; border-top: 1px solid #d6d6d6; }
-.legend-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.legend-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .legend-item { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
 .legend-item p { margin: 10px 0 0; font-size: 14px; line-height: 21px; color: var(--ink-2); }
 
@@ -209,3 +209,8 @@ table.glance td.num { font-family: var(--mono); font-size: 13px; white-space: no
 .sources { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; }
 .sources a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 .sources a:hover { color: var(--ink); }
+.gallery { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 20px; padding-bottom: 10px; }
+.gallery figure { flex: 0 0 min(380px, 78%); margin: 0; scroll-snap-align: start; }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 6px; background: var(--bg-subtle); }
+.gallery a:hover img { border-color: var(--ink); }
+.gallery figcaption { margin-top: 8px; font-size: 12px; line-height: 17px; color: var(--ink-2); }
