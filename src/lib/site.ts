@@ -1,7 +1,8 @@
 // Site-wide settings and homepage curation. Edit here, not in templates.
 export const SITE = {
   name: 'agenticalternatives.to',
-  url: 'https://agenticalternatives.to',
+  // Temporary address until a domain is bought; change here and in astro.config.mjs.
+  url: 'https://aialts.pages.dev',
   tagline: 'Free, open-source apps that replace the software you pay for.',
   suggestUrl: 'https://github.com/collymonsterr/agenticalternatives/issues/new?template=suggest-app.yml',
   correctionUrl: (slug: string) =>

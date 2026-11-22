@@ -1,7 +1,7 @@
 # Cloudflare Pages headers.
-# Preview deployments must never be indexed (brief section 8).
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
+# Preview and per-commit deployments must never be indexed (brief section 8).
+# aialts.pages.dev itself is the live site until a custom domain is added;
+# when it is, add a noindex rule for https://:project.pages.dev/* back here.
 https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex
 
