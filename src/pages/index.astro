@@ -186,7 +186,7 @@ const labels = Object.keys(RATING_STEPS) as RatingLabel[];
           <a href={a.url} class="recent" data-platforms={a.platforms.join(',')}>
             <span class="mono muted">{fmtDate(a.firstReleased)}</span>
             <span style="font-weight:700;font-size:17px;font-stretch:112%">{a.name}</span>
-            <span style="color:var(--ink-2)">Instead of {a.paid.map((p) => p.name).join(', ') || a.replacesText}</span>
+            <span style="color:var(--ink-2)">Alternative to {a.paid.map((p) => p.name).join(', ') || a.replacesText}</span>
             <span class="mono muted">{platformShort(a)}</span>
             <span class="mono muted" style="text-align:right">{a.stars != null && `${fmtNum(a.stars)} stars`}</span>
           </a>

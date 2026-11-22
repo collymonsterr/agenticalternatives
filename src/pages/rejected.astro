@@ -13,7 +13,7 @@ const list = [...excludedApps].sort((a, b) => a.name.localeCompare(b.name));
     <h1 class="h1 sm">Apps we didn't list, and why</h1>
     <p class="lede">We only list free, open-source apps released since 2023 with real evidence they were built with AI coding agents. These didn't make it.</p>
     <table class="glance" style="margin-top:40px">
-      <thead><tr><th scope="col">App</th><th scope="col">Instead of</th><th scope="col">Why not listed</th></tr></thead>
+      <thead><tr><th scope="col">App</th><th scope="col">Alternative to</th><th scope="col">Why not listed</th></tr></thead>
       <tbody>
         {list.map((a) => (
           <tr>
