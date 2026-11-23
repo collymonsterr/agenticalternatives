@@ -38,9 +38,15 @@ const jsonld = [{
 }];
 const desc = appDescription(a);
 const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+// Long paid names (e.g. "Lovable, Replit (clone builder)"): drop the bracketed note, then the year, to stay near 60 characters.
+const titleFor = () => {
+  const full = mainPaid?.name ?? paidNames;
+  for (const t of [`${a.name}: Free ${full} Alternative (${year})`, `${a.name}: Free ${full.replace(/\s*\(.*?\)/g, '')} Alternative (${year})`, `${a.name}: Free ${full.replace(/\s*\(.*?\)/g, '')} Alternative`]) if (t.length <= 62) return t;
+  return `${a.name}: Free ${full.replace(/\s*\(.*?\)/g, '')} Alternative`;
+};
 ---
 <Base
-  title={`${a.name}: Free ${mainPaid?.name ?? paidNames} Alternative (${year})`}
+  title={titleFor()}
   description={desc}
   noindex={!a.indexable}
   jsonld={jsonld}
