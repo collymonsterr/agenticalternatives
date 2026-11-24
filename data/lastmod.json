@@ -1,8 +1,8 @@
 {
  "apps": {
   "compositor": {
-   "hash": "5565a5c3806d",
-   "date": "2026-11-22"
+   "hash": "979c0b2c3e2e",
+   "date": "2026-11-24"
   },
   "filmcraft": {
    "hash": "e13b4a58f176",
@@ -21,12 +21,12 @@
    "date": "2026-11-23"
   },
   "photocraft": {
-   "hash": "f4b0e0ee1462",
-   "date": "2026-11-22"
+   "hash": "109b1b034896",
+   "date": "2026-11-24"
   },
   "openseo": {
-   "hash": "d7fdb5001fcb",
-   "date": "2026-11-22"
+   "hash": "2d6bf75afa27",
+   "date": "2026-11-24"
   },
   "doop": {
    "hash": "8596a02c246c",
@@ -37,16 +37,16 @@
    "date": "2026-11-22"
   },
   "handy": {
-   "hash": "c78e77dc66f2",
-   "date": "2026-11-22"
+   "hash": "ac90d2dd7e4d",
+   "date": "2026-11-24"
   },
   "openwhispr": {
-   "hash": "c5c63e6c4f60",
-   "date": "2026-11-22"
+   "hash": "2e2234f8d6a3",
+   "date": "2026-11-24"
   },
   "minutes": {
-   "hash": "c9011fa07760",
-   "date": "2026-11-23"
+   "hash": "200f41de6007",
+   "date": "2026-11-24"
   },
   "gridcraft": {
    "hash": "6735cb6fc9a5",
@@ -65,12 +65,12 @@
    "date": "2026-11-23"
   },
   "openscreen": {
-   "hash": "ed9a456eaffa",
-   "date": "2026-11-22"
+   "hash": "0720e5658a6d",
+   "date": "2026-11-24"
   },
   "screendrop": {
-   "hash": "511cbd7ccfe0",
-   "date": "2026-11-22"
+   "hash": "f39093f5ff5a",
+   "date": "2026-11-24"
   },
   "concat": {
    "hash": "06706f83d019",
@@ -93,12 +93,12 @@
    "date": "2026-11-22"
   },
   "designcraft": {
-   "hash": "3a7f63e3f601",
-   "date": "2026-11-22"
+   "hash": "478c44e003c6",
+   "date": "2026-11-24"
   },
   "effectcraft": {
-   "hash": "e1f54f19d79e",
-   "date": "2026-11-22"
+   "hash": "5a8b97b4dfd4",
+   "date": "2026-11-24"
   },
   "vectorcraft": {
    "hash": "d4b6aef7ebb9",
@@ -117,8 +117,8 @@
    "date": "2026-11-23"
   },
   "monize": {
-   "hash": "a42b420cc4e0",
-   "date": "2026-11-23"
+   "hash": "298292ecd174",
+   "date": "2026-11-24"
   },
   "openwork": {
    "hash": "f34f282e9eca",
@@ -205,8 +205,8 @@
    "date": "2026-11-22"
   },
   "humla": {
-   "hash": "008cde7ea076",
-   "date": "2026-11-22"
+   "hash": "f12edb047b40",
+   "date": "2026-11-24"
   },
   "meetily": {
    "hash": "c56599ee858b",
@@ -217,8 +217,8 @@
    "date": "2026-11-22"
   },
   "yogurt": {
-   "hash": "2953d9fa325a",
-   "date": "2026-11-23"
+   "hash": "5cf93590d404",
+   "date": "2026-11-24"
   },
   "deckcraft": {
    "hash": "b9797a6a9da7",
@@ -349,8 +349,8 @@
    "date": "2026-11-23"
   },
   "voicestudio": {
-   "hash": "da9446078fbc",
-   "date": "2026-11-23"
+   "hash": "255e88c94049",
+   "date": "2026-11-24"
   },
   "motioncraft": {
    "hash": "20b2c1741d8e",
