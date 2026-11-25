@@ -38,11 +38,51 @@ export const SHELVES = [
 
 export const HERO = { app: 'PhotoCraft', paid: 'Photoshop', alt: 'PhotoCraft editing The Great Wave, with the adjustments and layers panels open' };
 
-export const WORTH_A_LOOK = [
-  { app: 'OpenLogi', line: 'A free, open-source replacement for Logitech’s device settings app.' },
-  { app: 'SuperCmd v1', line: 'A launcher and command bar for the Mac. Version 1 is open source; later versions are paid.' },
-  { app: 'Meetily', line: 'Meeting transcripts and summaries that stay on your own computer.' },
-  { app: 'Handy', line: 'Speak into any text field. Free, and runs offline.' },
+/** Homepage "What do you want to replace?": the Adobe band, then groups by job (Colin's call, Nov 2026).
+ *  Each job links to its category page and lists the paid apps it replaces; counts are unique free apps. */
+export const ADOBE_SUITE = ['Photoshop', 'Lightroom', 'Illustrator', 'InDesign', 'Premiere Pro', 'After Effects'];
+export const HOME_GROUPS: { title: string; sub: string; jobs: { label: string; section: string; brands: string[] }[] }[] = [
+  { title: 'Voice and transcription', sub: 'Talk instead of type, record your calls, generate voices.', jobs: [
+    { label: 'Dictation', section: 'Dictation', brands: ['Wispr Flow', 'Superwhisper'] },
+    { label: 'Meeting notes', section: 'Meeting notes', brands: ['Granola', 'Otter'] },
+    { label: 'AI voices', section: 'AI voice', brands: ['ElevenLabs'] },
+  ] },
+  { title: 'Video for social', sub: 'Quick edits, captions and clips.', jobs: [
+    { label: 'Video editing', section: 'Video editing', brands: ['CapCut', 'Descript'] },
+    { label: 'Clips from long videos', section: 'Video editing', brands: ['OpusClip'] },
+  ] },
+  { title: 'Screen capture', sub: 'Screenshots, recordings and demos.', jobs: [
+    { label: 'Screenshots', section: 'Screen capture', brands: ['CleanShot X', 'Snagit'] },
+    { label: 'Polished demos', section: 'Screen capture', brands: ['Screen Studio'] },
+    { label: 'Share a recording', section: 'Screen capture', brands: ['Loom'] },
+  ] },
+  { title: 'Office and docs', sub: 'Documents, spreadsheets, slides and PDFs.', jobs: [
+    { label: 'Office suite', section: 'Office and docs', brands: ['Word', 'Excel', 'PowerPoint'] },
+    { label: 'PDFs', section: 'Office and docs', brands: ['Acrobat Pro'] },
+    { label: 'Notes and wikis', section: 'Office and docs', brands: ['Notion'] },
+    { label: 'Writing help and email', section: 'Office and docs', brands: ['Grammarly', 'Outlook'] },
+  ] },
+  { title: 'Design', sub: 'Interfaces, social graphics and layouts.', jobs: [
+    { label: 'Interface design', section: 'Photo and design', brands: ['Figma'] },
+    { label: 'Social graphics', section: 'Photo and design', brands: ['Canva'] },
+  ] },
+  { title: 'Mac and PC utilities', sub: 'The small apps you pay for.', jobs: [
+    { label: 'Launchers', section: 'Mac and PC utilities', brands: ['Raycast'] },
+    { label: 'Menu bar and mouse', section: 'Mac and PC utilities', brands: ['Bartender', 'Logitech Options+'] },
+    { label: 'Disk and cleanup', section: 'Mac and PC utilities', brands: ['DaisyDisk', 'CleanMyMac'] },
+  ] },
+];
+
+/** Homepage "Top picks": the strongest free swaps right now, in order. */
+export const TOP_PICKS = [
+  { app: 'PhotoCraft', line: "Photoshop's menus, shortcuts and panels, rebuilt for free." },
+  { app: 'PdfCraft', line: 'Read, annotate and edit PDFs without an Acrobat subscription.' },
+  { app: 'Handy', line: 'Hold a key, speak, and it types. Offline, on Mac, Windows and Linux.' },
+  { app: 'WordCraft', line: 'A Word-style editor that opens your .docx files.' },
+  { app: 'Meetily', line: 'Meeting notes without a bot joining the call, kept on your computer.' },
+  { app: 'Concat', line: 'CapCut-style auto-captions and background removal, all on your device.' },
+  { app: 'OpenScreen', line: 'Polished product demos with automatic zooms, like Screen Studio.' },
+  { app: 'OpenLogi', line: "Set up your Logitech mouse without Logitech's account or tracking." },
 ];
 
 export const STORY_STRIP = ['FilmCraft', 'LightCraft', 'WordCraft', 'PdfCraft'];

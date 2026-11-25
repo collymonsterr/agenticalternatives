@@ -4,20 +4,18 @@ import Shot from '../components/Shot.astro';
 import AppCard from '../components/AppCard.astro';
 import Rating from '../components/Rating.astro';
 import PlatformSwitch from '../components/PlatformSwitch.astro';
-import { SITE, SECTIONS, SHELVES, HERO, WORTH_A_LOOK, STORY_STRIP, sectionSlug } from '../lib/site';
+import { SITE, SHELVES, HERO, STORY_STRIP, ADOBE_SUITE, HOME_GROUPS, TOP_PICKS, sectionSlug } from '../lib/site';
 import { visibleApps, paidWithPages, appByName, appsInSection, sortApps, metaLine, fmtDate, fmtNum, platformShort, RATING_STEPS, RATING_TEXT, DATA_DATE, type RatingLabel } from '../lib/data';
 
 const heroApp = [appByName(HERO.app), ...sortApps(visibleApps.filter((a) => a.featured && a.shotKind === 'product-ui'))].find((a) => a?.visible && a.shot);
 const heroPaid = heroApp?.paid[0];
 
-const wall = SECTIONS.map((s) => ({ ...s, paid: paidWithPages.filter((p) => p.section === s.name && p.onHomepage) })).filter((s) => s.paid.length);
 
 const shelves = SHELVES.map((sh) => {
   const all = appsInSection(sh.section);
   return { ...sh, all, items: all.slice(0, 4), href: `/category/${sectionSlug(sh.section)}/` };
 }).filter((s) => s.items.length);
 
-const worth = WORTH_A_LOOK.map((w) => ({ ...w, app: appByName(w.app) })).filter((w) => w.app?.visible);
 const story = STORY_STRIP.map((n) => appByName(n)).filter((a) => a?.visible);
 const recent = visibleApps.filter((a) => a.firstReleased).sort((a, b) => b.firstReleased!.localeCompare(a.firstReleased!)).slice(0, 6);
 
@@ -27,6 +25,15 @@ const jsonld = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url + '/', logo: SITE.url + '/favicon.svg' },
 ];
 const labels = Object.keys(RATING_STEPS) as RatingLabel[];
+// "What do you want to replace?" and "Top picks": config lives in site.ts.
+const P = (n: string) => paidWithPages.find((p) => p.name === n);
+const uniq = (names: string[]) => new Set(names.flatMap((n) => P(n)?.apps ?? [])).size;
+const ADOBE = ADOBE_SUITE.filter((n) => P(n));
+const GROUPS = HOME_GROUPS.map((g) => ({
+  ...g,
+  jobs: g.jobs.map((j) => ({ ...j, href: `/category/${sectionSlug(j.section)}/`, brands: j.brands.filter((b) => P(b)) })).filter((j) => j.brands.length),
+})).filter((g) => g.jobs.length);
+const PICKS = TOP_PICKS.map((x) => ({ ...x, a: appByName(x.app) })).filter((x) => x.a?.visible);
 ---
 <Base
   title="Agentic Alternatives: Free, Open-Source Replacements for Paid Apps"
@@ -40,7 +47,7 @@ const labels = Object.keys(RATING_STEPS) as RatingLabel[];
       <h1 class="h1">Free alternatives to the apps you pay for.</h1>
       <p class="lede">A new wave of developers are using agentic AI to rebuild paid software and giving it away, free and open source. We track the best alternatives to the big names, so you can finally walk away from the subscriptions, lock-in and cancellation fees.</p>
       <div style="margin-top:28px"><PlatformSwitch /></div>
-      <a href="#paid" class="link-accent" style="display:inline-block;margin-top:28px">Browse by what you pay for ↓</a>
+      <a href="#paid" class="link-accent" style="display:inline-block;margin-top:28px">Browse by what you want to replace ↓</a>
     </div>
     {heroApp && (
       <figure style="margin:0">
@@ -79,43 +86,113 @@ const labels = Object.keys(RATING_STEPS) as RatingLabel[];
     </ol>
   </section>
 
-  {wall.length > 0 && (
-    <section id="paid" class="band">
-      <div class="wrap" style="padding-top:56px;padding-bottom:64px">
-        <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px">
-          <div>
-            <h2 class="h2 big">What do you pay for?</h2>
-            <p style="margin:8px 0 0;color:var(--ink-2)">Pick an app to see its free alternatives and what you'd give up by switching.</p>
-          </div>
-          <a href="/alternatives/" class="mono accent">All paid apps, A–Z →</a>
+  <section id="paid" class="band">
+    <div class="wrap" style="padding-top:56px;padding-bottom:64px">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px">
+        <div>
+          <h2 class="h2 big">What do you want to replace?</h2>
+          <p style="margin:8px 0 0;color:var(--ink-2)">Pick a job, or the app you pay for, to see the free alternatives and what you'd give up.</p>
         </div>
-        <div class="cats">
-          {wall.map((s) => (
-            <div class:list={['cat', { wide: s.paid.length >= 4 }]}>
-              <div class="cathead">
-                <h3><a href={`/category/${sectionSlug(s.name)}/`}>{s.name}</a></h3>
-                <span class="mono faint small">{s.sub}</span>
-              </div>
-              <div class="tiles" style={`--n:${Math.min(s.paid.length, 5)}`}>
-                {s.paid.slice(0, 5).map((p) => (
-                  <a href={p.url} class="tile">
-                    <span class="frame">{p.logo ? <img src={p.logo} alt="" width="52" height="52" loading="lazy" /> : <span class="initial">{p.name[0]}</span>}</span>
-                    <span class="tile-name">{p.name}</span>
-                    <span class="tile-count mono">{p.apps.length} free</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
-          <div class="cat cta">
-            <h3>Pay for something else?</h3>
-            <p class="mono"><a href="/alternatives/">All paid apps, A–Z →</a><a href={SITE.suggestUrl} rel="noopener">Suggest an app →</a></p>
-          </div>
-        </div>
-        <p class="mono small faint" style="margin:40px 0 0">Counts as of {fmtDate(DATA_DATE)}. App icons belong to their makers and are shown only to name the product.</p>
+        <a href="/alternatives/" class="mono accent">All paid apps, A–Z →</a>
       </div>
-    </section>
-  )}
+
+      <div class="adobe">
+        <div class="adobe-head">
+          <p class="mono eyebrow" style="margin:0">The whole suite</p>
+          <h3>Adobe Creative Cloud</h3>
+          <p>Photo, illustration, layout, video and motion. Most of the suite now has a free, AI-built rebuild.</p>
+          <p class="mono muted small" style="margin-top:14px">{uniq(ADOBE)} free apps across {ADOBE.length} Adobe products · <a href="/story/" class="accent">The story →</a></p>
+        </div>
+        <div class="tiles" style={`--n:${ADOBE.length}`}>
+          {ADOBE.map((n) => { const p = P(n)!; return (
+            <a href={p.url} class="tile">
+              <span class="frame">{p.logo ? <img src={p.logo} alt="" width="52" height="52" loading="lazy" /> : <span class="initial">{p.name[0]}</span>}</span>
+              <span class="tile-name">{p.name}</span>
+              <span class="tile-count mono">{p.apps.length} free</span>
+            </a>
+          ); })}
+        </div>
+      </div>
+
+      <div class="jobs">
+        {GROUPS.map((g) => (
+          <div class="cat">
+            <div class="cathead"><h3>{g.title}</h3><span class="mono faint small">{g.sub}</span></div>
+            <ul class="jobrows">
+              {g.jobs.map((j) => (
+                <li>
+                  <a href={j.href} class="job-label">{j.label}</a>
+                  <span class="job-count mono">{uniq(j.brands)} free</span>
+                  <span class="job-brands">
+                    <span class="mono faint">Replaces</span>
+                    {j.brands.map((b) => { const p = P(b)!; return (
+                      <a href={p.url} class="brand">{p.logo && <img src={p.logo} alt="" width="18" height="18" loading="lazy" />}{p.name}</a>
+                    ); })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div class="cat cta">
+          <h3>Pay for something else?</h3>
+          <p class="mono"><a href="/alternatives/">All paid apps, A–Z →</a><a href={SITE.suggestUrl} rel="noopener">Suggest an app →</a></p>
+        </div>
+      </div>
+      <p class="mono small faint" style="margin:40px 0 0">Counts as of {fmtDate(DATA_DATE)}. App icons belong to their makers and are shown only to name the product.</p>
+    </div>
+  </section>
+
+  <style>
+    .adobe { display: grid; grid-template-columns: minmax(0, 340px) 1fr; gap: 32px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; margin-bottom: 16px; }
+    .adobe-head h3 { margin: 6px 0 0; font-size: 28px; line-height: 32px; font-weight: 750; font-stretch: 112%; }
+    .adobe-head p { margin: 8px 0 0; color: var(--ink-2); }
+    .adobe .tiles { margin-top: 0; justify-content: end; }
+    .jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .jobrows { list-style: none; margin: 14px 0 0; padding: 0; }
+    .jobrows li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .job-label { font-weight: 700; font-size: 16px; }
+    .job-label:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .job-count { color: var(--ink-3); font-size: 12px; align-self: center; }
+    .job-brands { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; }
+    .brand { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 14px; line-height: 20px; }
+    .brand img { border-radius: 4px; }
+    .brand:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 1000px) { .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .adobe { grid-template-columns: 1fr; } .adobe .tiles { justify-content: start; } }
+    @media (max-width: 640px) { .jobs { grid-template-columns: 1fr; } .adobe { padding: 20px; } }
+  </style>
+
+  <section class="wrap" style="padding-top:72px;padding-bottom:24px">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px">
+      <div style="max-width:720px">
+        <p class="mono eyebrow">Top picks</p>
+        <h2 class="h2 big">Free swaps worth making today</h2>
+        <p style="margin:8px 0 0;color:var(--ink-2)">Our pick of the strongest free replacements right now. Ratings come from published reviews.</p>
+      </div>
+      <a href="/alternatives/" class="mono accent">Everything A–Z →</a>
+    </div>
+    <div class="grid4 picks">
+      {PICKS.map(({ a, line }) => {
+        const p = a!.paid[0];
+        return (
+          <a href={a!.url} class="swapcard" data-platforms={a!.platforms.join(',')}>
+            <span class="top">
+              {p?.logo && <img src={p.logo} alt="" width="32" height="32" style="border-radius:7px" />}
+              <span class="mono muted">{p?.name ?? a!.replacesText}</span><span class="accent">→</span>
+              <span style="font-weight:700;font-size:17px;font-stretch:112%">{a!.name}</span>
+            </span>
+            <Shot app={a!} />
+            <span style="font-size:15px;line-height:23px">{line}</span>
+            <span style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+              {a!.rating && <Rating app={a!} />}
+              <span class="mono muted small">{metaLine(a!)}</span>
+            </span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+  <style>.picks { row-gap: 24px; } .picks .top { flex-wrap: wrap; row-gap: 4px; }</style>
 
   <div style="padding-top:80px">
     {shelves.map((sh) => (
@@ -128,32 +205,6 @@ const labels = Object.keys(RATING_STEPS) as RatingLabel[];
       </section>
     ))}
   </div>
-
-  {worth.length > 0 && (
-    <section class="wrap" style="padding-top:24px;padding-bottom:88px">
-      <div style="margin-bottom:32px;max-width:760px">
-        <p class="mono eyebrow">Worth a look</p>
-        <h2 class="h2 big">Swaps you might not know about</h2>
-      </div>
-      <div class="grid4">
-        {worth.map(({ app, line }) => {
-          const p = app!.paid[0];
-          return (
-            <a href={app!.url} class="swapcard" data-platforms={app!.platforms.join(',')}>
-              <span class="top">
-                {p?.logo && <img src={p.logo} alt="" width="32" height="32" style="border-radius:7px" />}
-                <span class="mono muted">{p?.name ?? app!.replacesText}</span><span class="accent">→</span>
-                <span style="font-weight:700;font-size:17px;font-stretch:112%">{app!.name}</span>
-              </span>
-              <Shot app={app!} />
-              <span style="font-size:15px;line-height:23px">{line}</span>
-              <span class="mono muted small" style="margin-top:auto">{metaLine(app!)}</span>
-            </a>
-          );
-        })}
-      </div>
-    </section>
-  )}
 
   <section class="band">
     <div class="wrap" style="padding-top:72px;padding-bottom:72px">
