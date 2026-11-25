@@ -30,9 +30,9 @@ export const NAV = ['Dictation', 'Meeting notes', 'Video editing', 'Screen captu
 /** Homepage rows, in order, after "Top picks". A row can cover several sections: its four cards
  *  take turns from each, and it links to each section's page. */
 export const SHELVES: { sections: string[]; title: string; sub: string }[] = [
+  { sections: ['Screen capture'], title: 'Screen recording and screenshots', sub: 'Capture, annotate and share your screen.' },
   { sections: ['Dictation', 'Meeting notes'], title: 'Voice and transcription', sub: 'Talk instead of type, or record a call and get the transcript and summary.' },
   { sections: ['Video editing'], title: 'Video editing', sub: 'Cut, caption and export for social.' },
-  { sections: ['Screen capture'], title: 'Screen recording and screenshots', sub: 'Capture, annotate and share your screen.' },
   { sections: ['Office and docs'], title: 'Office and docs', sub: 'Documents, spreadsheets, slides and PDFs.' },
 ];
 
@@ -75,12 +75,12 @@ export const HOME_GROUPS: { title: string; sub: string; jobs: { label: string; s
 
 /** Homepage "Top picks": the strongest free swaps right now, in order. */
 export const TOP_PICKS = [
-  { app: 'PhotoCraft', line: "Photoshop's menus, shortcuts and panels, rebuilt for free." },
   { app: 'PdfCraft', line: 'Read, annotate and edit PDFs without an Acrobat subscription.' },
-  { app: 'Handy', line: 'Hold a key, speak, and it types. Offline, on Mac, Windows and Linux.' },
-  { app: 'WordCraft', line: 'A Word-style editor that opens your .docx files.' },
-  { app: 'Meetily', line: 'Meeting notes without a bot joining the call, kept on your computer.' },
   { app: 'Concat', line: 'CapCut-style auto-captions and background removal, all on your device.' },
+  { app: 'Meetily', line: 'Meeting notes without a bot joining the call, kept on your computer.' },
+  { app: 'Handy', line: 'Hold a key, speak, and it types. Offline, on Mac, Windows and Linux.' },
+  { app: 'PhotoCraft', line: "Photoshop's menus, shortcuts and panels, rebuilt for free." },
+  { app: 'WordCraft', line: 'A Word-style editor that opens your .docx files.' },
   { app: 'OpenScreen', line: 'Polished product demos with automatic zooms, like Screen Studio.' },
   { app: 'OpenLogi', line: "Set up your Logitech mouse without Logitech's account or tracking." },
 ];

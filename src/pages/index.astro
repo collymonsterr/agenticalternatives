@@ -12,7 +12,8 @@ const heroPaid = heroApp?.paid[0];
 
 
 const shelves = SHELVES.map((sh) => {
-  const lists = sh.sections.map((s) => appsInSection(s));
+  // Cards with a real interface screenshot first; banners and logos only fill gaps.
+  const lists = sh.sections.map((s) => { const l = appsInSection(s); return [...l.filter((a) => a.shotKind === 'product-ui'), ...l.filter((a) => a.shotKind !== 'product-ui')]; });
   // Take turns from each section so a merged row shows both jobs; skip apps already shown.
   const items: typeof lists[number] = [];
   for (let k = 0; items.length < 4 && k < Math.max(0, ...lists.map((l) => l.length)); k++)
