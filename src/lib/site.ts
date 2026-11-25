@@ -27,13 +27,13 @@ export const SECTIONS = [
 
 export const NAV = ['Dictation', 'Meeting notes', 'Video editing', 'Screen capture', 'Photo and design', 'Office and docs'];
 
-/** Homepage rows, in order (Colin's call: these come before "Worth a look"). */
-export const SHELVES = [
-  { section: 'Dictation', title: 'Dictation: speech to text', sub: 'Talk instead of type, in any app.' },
-  { section: 'Meeting notes', title: 'Meeting notes and AI transcription', sub: 'Record a call, get the transcript and the summary.' },
-  { section: 'Video editing', title: 'Video editing', sub: 'Cut, caption and export for social.' },
-  { section: 'Screen capture', title: 'Screen recording and screenshots', sub: 'Capture, annotate and share your screen.' },
-  { section: 'Office and docs', title: 'Office and docs', sub: 'Documents, spreadsheets, slides and PDFs.' },
+/** Homepage rows, in order, after "Top picks". A row can cover several sections: its four cards
+ *  take turns from each, and it links to each section's page. */
+export const SHELVES: { sections: string[]; title: string; sub: string }[] = [
+  { sections: ['Dictation', 'Meeting notes'], title: 'Voice and transcription', sub: 'Talk instead of type, or record a call and get the transcript and summary.' },
+  { sections: ['Video editing'], title: 'Video editing', sub: 'Cut, caption and export for social.' },
+  { sections: ['Screen capture'], title: 'Screen recording and screenshots', sub: 'Capture, annotate and share your screen.' },
+  { sections: ['Office and docs'], title: 'Office and docs', sub: 'Documents, spreadsheets, slides and PDFs.' },
 ];
 
 export const HERO = { app: 'PhotoCraft', paid: 'Photoshop', alt: 'PhotoCraft editing The Great Wave, with the adjustments and layers panels open' };

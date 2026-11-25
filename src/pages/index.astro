@@ -12,8 +12,13 @@ const heroPaid = heroApp?.paid[0];
 
 
 const shelves = SHELVES.map((sh) => {
-  const all = appsInSection(sh.section);
-  return { ...sh, all, items: all.slice(0, 4), href: `/category/${sectionSlug(sh.section)}/` };
+  const lists = sh.sections.map((s) => appsInSection(s));
+  // Take turns from each section so a merged row shows both jobs; skip apps already shown.
+  const items: typeof lists[number] = [];
+  for (let k = 0; items.length < 4 && k < Math.max(0, ...lists.map((l) => l.length)); k++)
+    for (const l of lists) if (l[k] && !items.includes(l[k]) && items.length < 4) items.push(l[k]);
+  const links = sh.sections.map((s, n) => ({ label: s, count: lists[n].length, href: `/category/${sectionSlug(s)}/` }));
+  return { ...sh, items, links };
 }).filter((s) => s.items.length);
 
 const story = STORY_STRIP.map((n) => appByName(n)).filter((a) => a?.visible);
@@ -199,7 +204,7 @@ const PICKS = TOP_PICKS.map((x) => ({ ...x, a: appByName(x.app) })).filter((x) =
       <section class="wrap" style="padding-bottom:64px">
         <div class="section-head">
           <div><h2 class="h2" style="font-size:26px;line-height:32px">{sh.title}</h2><p>{sh.sub}</p></div>
-          <a href={sh.href} class="mono accent">All {sh.all.length} {sh.section.toLowerCase()} apps →</a>
+          <span style="display:flex;gap:20px;flex-wrap:wrap">{sh.links.map((l) => <a href={l.href} class="mono accent">All {l.count} {l.label.toLowerCase()} apps →</a>)}</span>
         </div>
         <div class="grid4">{sh.items.map((a) => <AppCard app={a} />)}</div>
       </section>
