@@ -1,8 +1,8 @@
 {
  "apps": {
   "compositor": {
-   "hash": "979c0b2c3e2e",
-   "date": "2026-11-24"
+   "hash": "ed77a0cd369c",
+   "date": "2026-11-26"
   },
   "filmcraft": {
    "hash": "e13b4a58f176",
@@ -21,8 +21,8 @@
    "date": "2026-11-23"
   },
   "photocraft": {
-   "hash": "109b1b034896",
-   "date": "2026-11-24"
+   "hash": "0f4a4dbcc210",
+   "date": "2026-11-26"
   },
   "openseo": {
    "hash": "2d6bf75afa27",
@@ -41,8 +41,8 @@
    "date": "2026-11-24"
   },
   "openwhispr": {
-   "hash": "2e2234f8d6a3",
-   "date": "2026-11-24"
+   "hash": "1827f9f07320",
+   "date": "2026-11-26"
   },
   "minutes": {
    "hash": "200f41de6007",
@@ -53,16 +53,16 @@
    "date": "2026-11-22"
   },
   "wordcraft": {
-   "hash": "1e36529e7e0d",
-   "date": "2026-11-22"
+   "hash": "2d88bcc06e6c",
+   "date": "2026-11-26"
   },
   "thought-desk": {
    "hash": "03c4b84857cf",
    "date": "2026-11-23"
   },
   "capso": {
-   "hash": "b0f6fb7de963",
-   "date": "2026-11-25"
+   "hash": "4090cbd8a6d8",
+   "date": "2026-11-26"
   },
   "openscreen": {
    "hash": "0720e5658a6d",
@@ -121,8 +121,8 @@
    "date": "2026-11-25"
   },
   "openwork": {
-   "hash": "f34f282e9eca",
-   "date": "2026-11-23"
+   "hash": "b924826add1c",
+   "date": "2026-11-26"
   },
   "doory": {
    "hash": "9ecc213575e8",
@@ -177,8 +177,8 @@
    "date": "2026-11-22"
   },
   "holzbar": {
-   "hash": "b4da445d6a1f",
-   "date": "2026-11-22"
+   "hash": "5412b362251d",
+   "date": "2026-11-26"
   },
   "oma-cast": {
    "hash": "494f7925a861",
@@ -201,8 +201,8 @@
    "date": "2026-11-22"
   },
   "anarlog": {
-   "hash": "ef7a05be59c2",
-   "date": "2026-11-22"
+   "hash": "a7fab60e78a1",
+   "date": "2026-11-26"
   },
   "humla": {
    "hash": "f12edb047b40",
@@ -217,12 +217,12 @@
    "date": "2026-11-22"
   },
   "yogurt": {
-   "hash": "b447a39d16cd",
-   "date": "2026-11-25"
+   "hash": "b9698bb271a9",
+   "date": "2026-11-26"
   },
   "deckcraft": {
-   "hash": "b9797a6a9da7",
-   "date": "2026-11-22"
+   "hash": "ab1f8cf98ce2",
+   "date": "2026-11-26"
   },
   "mailcraft": {
    "hash": "0e216b6c2b83",
@@ -253,8 +253,8 @@
    "date": "2026-11-23"
   },
   "diarum": {
-   "hash": "627c15115f7f",
-   "date": "2026-11-22"
+   "hash": "53c7278982bf",
+   "date": "2026-11-26"
   },
   "gemtype": {
    "hash": "234fce4a1056",
