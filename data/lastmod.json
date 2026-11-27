@@ -1,8 +1,8 @@
 {
  "apps": {
   "compositor": {
-   "hash": "ed77a0cd369c",
-   "date": "2026-11-26"
+   "hash": "4070a1d56d3c",
+   "date": "2026-11-27"
   },
   "filmcraft": {
    "hash": "e13b4a58f176",
@@ -73,8 +73,8 @@
    "date": "2026-11-25"
   },
   "concat": {
-   "hash": "06706f83d019",
-   "date": "2026-11-22"
+   "hash": "5f5d69c1d5ae",
+   "date": "2026-11-27"
   },
   "openmotion": {
    "hash": "097e1a63d39d",
@@ -85,8 +85,8 @@
    "date": "2026-11-25"
   },
   "voicebox": {
-   "hash": "ccea9e65d4bc",
-   "date": "2026-11-23"
+   "hash": "e8f32eb19a5e",
+   "date": "2026-11-27"
   },
   "anicraft": {
    "hash": "a513c262a157",
@@ -177,8 +177,8 @@
    "date": "2026-11-22"
   },
   "holzbar": {
-   "hash": "5412b362251d",
-   "date": "2026-11-26"
+   "hash": "9b3ac56cecce",
+   "date": "2026-11-27"
   },
   "oma-cast": {
    "hash": "494f7925a861",
@@ -201,12 +201,12 @@
    "date": "2026-11-22"
   },
   "anarlog": {
-   "hash": "a7fab60e78a1",
-   "date": "2026-11-26"
+   "hash": "d58b590e2f0a",
+   "date": "2026-11-27"
   },
   "humla": {
-   "hash": "f12edb047b40",
-   "date": "2026-11-24"
+   "hash": "31c67ede6b4f",
+   "date": "2026-11-27"
   },
   "meetily": {
    "hash": "c56599ee858b",
@@ -217,8 +217,8 @@
    "date": "2026-11-22"
   },
   "yogurt": {
-   "hash": "b9698bb271a9",
-   "date": "2026-11-26"
+   "hash": "15f8f1e2625e",
+   "date": "2026-11-27"
   },
   "deckcraft": {
    "hash": "ab1f8cf98ce2",
@@ -253,12 +253,12 @@
    "date": "2026-11-23"
   },
   "diarum": {
-   "hash": "53c7278982bf",
-   "date": "2026-11-26"
+   "hash": "ab01e177b0a5",
+   "date": "2026-11-27"
   },
   "gemtype": {
-   "hash": "234fce4a1056",
-   "date": "2026-11-22"
+   "hash": "83d7b3a5dcdd",
+   "date": "2026-11-27"
   },
   "it-s-a-plan": {
    "hash": "e88ff6249782",
@@ -277,8 +277,8 @@
    "date": "2026-11-22"
   },
   "paca": {
-   "hash": "ae08b6d1eb33",
-   "date": "2026-11-22"
+   "hash": "c2cc337fb551",
+   "date": "2026-11-27"
   },
   "pomodoist": {
    "hash": "f5c2968b0fe2",
@@ -329,8 +329,8 @@
    "date": "2026-11-25"
   },
   "snapzy": {
-   "hash": "81ad86a1375f",
-   "date": "2026-11-25"
+   "hash": "c1ec01c64dc9",
+   "date": "2026-11-27"
   },
   "gnaegicut": {
    "hash": "ab3b77299f0d",
