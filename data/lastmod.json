@@ -5,8 +5,8 @@
    "date": "2026-12-03"
   },
   "filmcraft": {
-   "hash": "2f3c624ad627",
-   "date": "2026-11-30"
+   "hash": "02ebc2664426",
+   "date": "2026-12-04"
   },
   "lightcraft": {
    "hash": "ece04e558ef8",
@@ -17,8 +17,8 @@
    "date": "2026-11-22"
   },
   "pdfcraft": {
-   "hash": "367981d9bd13",
-   "date": "2026-12-03"
+   "hash": "4967524d4c86",
+   "date": "2026-12-04"
   },
   "photocraft": {
    "hash": "785d362ff9f1",
@@ -45,12 +45,12 @@
    "date": "2026-11-26"
   },
   "minutes": {
-   "hash": "ee1301f4716b",
-   "date": "2026-12-03"
+   "hash": "85d560d9346f",
+   "date": "2026-12-04"
   },
   "gridcraft": {
-   "hash": "efef873edfad",
-   "date": "2026-11-29"
+   "hash": "e5ca31ac8a42",
+   "date": "2026-12-04"
   },
   "wordcraft": {
    "hash": "e53b7cae5084",
@@ -69,8 +69,8 @@
    "date": "2026-11-24"
   },
   "screendrop": {
-   "hash": "47a03325f5bb",
-   "date": "2026-12-03"
+   "hash": "1a5a4006485c",
+   "date": "2026-12-04"
   },
   "concat": {
    "hash": "5f5d69c1d5ae",
@@ -97,12 +97,12 @@
    "date": "2026-12-01"
   },
   "effectcraft": {
-   "hash": "e6452dafc037",
-   "date": "2026-11-29"
+   "hash": "4fb0037171ab",
+   "date": "2026-12-04"
   },
   "vectorcraft": {
-   "hash": "e4f8112e3710",
-   "date": "2026-12-01"
+   "hash": "9348dd5017d5",
+   "date": "2026-12-04"
   },
   "brightbean-studio": {
    "hash": "296f8dc46a5b",
@@ -153,8 +153,8 @@
    "date": "2026-11-28"
   },
   "openpencil": {
-   "hash": "0a2917e54ace",
-   "date": "2026-12-01"
+   "hash": "45ef4bb9deef",
+   "date": "2026-12-04"
   },
   "openpencil-zseven": {
    "hash": "f85fef444f40",
@@ -185,8 +185,8 @@
    "date": "2026-11-22"
   },
   "opendisk": {
-   "hash": "3fa8ac501b2a",
-   "date": "2026-11-22"
+   "hash": "a945081ce2e6",
+   "date": "2026-12-04"
   },
   "openlogi": {
    "hash": "be438835eaf6",
@@ -201,12 +201,12 @@
    "date": "2026-11-30"
   },
   "anarlog": {
-   "hash": "cf8a4c2e55a0",
-   "date": "2026-12-01"
+   "hash": "b34aff13f8f9",
+   "date": "2026-12-04"
   },
   "humla": {
-   "hash": "31c67ede6b4f",
-   "date": "2026-11-27"
+   "hash": "bac201d324e8",
+   "date": "2026-12-04"
   },
   "meetily": {
    "hash": "c56599ee858b",
@@ -217,12 +217,12 @@
    "date": "2026-11-22"
   },
   "yogurt": {
-   "hash": "8bf589db1c8f",
-   "date": "2026-12-03"
+   "hash": "ab93a3607e1a",
+   "date": "2026-12-04"
   },
   "deckcraft": {
-   "hash": "cb8806fd423a",
-   "date": "2026-12-03"
+   "hash": "5f6406844c2b",
+   "date": "2026-12-04"
   },
   "mailcraft": {
    "hash": "ae0a55b2c336",
@@ -277,12 +277,12 @@
    "date": "2026-12-03"
   },
   "paca": {
-   "hash": "c2cc337fb551",
-   "date": "2026-11-27"
+   "hash": "8e7f27c89415",
+   "date": "2026-12-04"
   },
   "pomodoist": {
-   "hash": "3a17fe652c66",
-   "date": "2026-11-30"
+   "hash": "7562b627b6a5",
+   "date": "2026-12-04"
   },
   "remnus": {
    "hash": "29de51a211a9",
@@ -459,6 +459,10 @@
   "ace-step-ui": {
    "hash": "1e814b84c928",
    "date": "2026-11-22"
+  },
+  "scarlet": {
+   "hash": "04b2469b16eb",
+   "date": "2026-12-04"
   }
  }
 }
