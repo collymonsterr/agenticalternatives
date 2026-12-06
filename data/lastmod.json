@@ -1,28 +1,28 @@
 {
  "apps": {
   "compositor": {
-   "hash": "9e512157fe61",
-   "date": "2026-12-05"
+   "hash": "a7cd0ee292b9",
+   "date": "2026-12-06"
   },
   "filmcraft": {
    "hash": "0251310dafe6",
    "date": "2026-12-05"
   },
   "lightcraft": {
-   "hash": "da8c1609c662",
-   "date": "2026-12-05"
+   "hash": "5afb448fc7c8",
+   "date": "2026-12-06"
   },
   "masterselects": {
    "hash": "e6d93ec8756c",
    "date": "2026-11-22"
   },
   "pdfcraft": {
-   "hash": "4f3d17983b7f",
-   "date": "2026-12-05"
+   "hash": "4621ca680dfd",
+   "date": "2026-12-06"
   },
   "photocraft": {
-   "hash": "774d3ff88f24",
-   "date": "2026-12-05"
+   "hash": "eb6384416369",
+   "date": "2026-12-06"
   },
   "openseo": {
    "hash": "a42d54303832",
@@ -45,12 +45,12 @@
    "date": "2026-11-26"
   },
   "minutes": {
-   "hash": "df262f82902e",
-   "date": "2026-12-05"
+   "hash": "bdf1830efb90",
+   "date": "2026-12-06"
   },
   "gridcraft": {
-   "hash": "40a72dc472a0",
-   "date": "2026-12-05"
+   "hash": "7a9209dcd36e",
+   "date": "2026-12-06"
   },
   "wordcraft": {
    "hash": "e2d033194db5",
@@ -93,8 +93,8 @@
    "date": "2026-12-05"
   },
   "designcraft": {
-   "hash": "4cb0619a8134",
-   "date": "2026-12-05"
+   "hash": "ce570ec2a0b8",
+   "date": "2026-12-06"
   },
   "effectcraft": {
    "hash": "b8d0ed8fab70",
@@ -153,8 +153,8 @@
    "date": "2026-11-28"
   },
   "openpencil": {
-   "hash": "9be6a0ec58f8",
-   "date": "2026-12-05"
+   "hash": "45ef4bb9deef",
+   "date": "2026-12-06"
   },
   "openpencil-zseven": {
    "hash": "f85fef444f40",
@@ -201,12 +201,12 @@
    "date": "2026-11-30"
   },
   "anarlog": {
-   "hash": "b34aff13f8f9",
-   "date": "2026-12-04"
+   "hash": "fec2315ea18a",
+   "date": "2026-12-06"
   },
   "humla": {
-   "hash": "194f345b0031",
-   "date": "2026-12-05"
+   "hash": "404b1a5fa3ff",
+   "date": "2026-12-06"
   },
   "meetily": {
    "hash": "c56599ee858b",
@@ -217,12 +217,12 @@
    "date": "2026-11-22"
   },
   "yogurt": {
-   "hash": "6f78a1383ff2",
-   "date": "2026-12-05"
+   "hash": "eaaeb46437f1",
+   "date": "2026-12-06"
   },
   "deckcraft": {
-   "hash": "fa1d3ac2756e",
-   "date": "2026-12-05"
+   "hash": "83c48fc223cf",
+   "date": "2026-12-06"
   },
   "mailcraft": {
    "hash": "d20fe419fa38",
@@ -233,8 +233,8 @@
    "date": "2026-12-05"
   },
   "materialcraft": {
-   "hash": "06c09290e6d9",
-   "date": "2026-12-05"
+   "hash": "45702f0956a0",
+   "date": "2026-12-06"
   },
   "soloforge": {
    "hash": "ad0391cbf04a",
@@ -461,8 +461,8 @@
    "date": "2026-11-22"
   },
   "scarlet": {
-   "hash": "8830ab7de99c",
-   "date": "2026-12-05"
+   "hash": "a7fe31d69654",
+   "date": "2026-12-06"
   }
  }
 }
