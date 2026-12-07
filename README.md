@@ -1,19 +1,30 @@
-# agenticalternatives.to
+# Agentic Alternatives
 
-Free, open-source apps that replace the software you pay for. Static Astro site, hosted on Cloudflare Pages. The build brief is `CLAUDE-CODE-BUILD-BRIEF.md`.
+**[agenticalternatives.pages.dev](https://agenticalternatives.pages.dev)** — free, open-source apps that can replace software you pay for.
+
+Each listing is a straight comparison: what you get, what you give up, and whether you can switch today. Ratings are cautious — Daily driver, Good for most jobs, Promising, or Too early to tell.
+
+Built by [Colin Fitzpatrick](https://colinfitzpatrick.io).
+
+## How it's built
+
+A static [Astro](https://astro.build) site hosted on [Cloudflare Pages](https://pages.cloudflare.com). The app list is maintained in a Google Sheet, synced into the repo, and published when a row is marked Published. A nightly GitHub Action pulls fresh data, fetches GitHub signals (stars, last commit, latest release), updates screenshots, and deploys through the Pages build on `main`.
+
+The build brief is `CLAUDE-CODE-BUILD-BRIEF.md`.
 
 ## Where the content lives
 
 The Google Sheet ["agenticalternatives.to · app list"](https://docs.google.com/spreadsheets/d/1nvzJcGvEdns21e8iaB0M1yJVs8h4cd-h4kTlIQ3Ogck/edit) is the master list. Its **How to use** tab explains the workflow. A page goes live only when its row has **Status = Published** and **Publish** ticked.
 
 Text cells use one item per line:
+
 - **What you get:** one feature per line.
 - **What you give up:** `What you lose | Source, date`
 - **Review sources:** `Publisher, date | Quote (optional) | https://link`
 - **Gallery:** `https://image-url | caption | credit`, one image per line
-- **Tagline:** one sentence on what's different about the app (cards and the top of its page)
+- **Tagline:** one sentence on what's different about the app
 - **Summary (draft):** the "About" section. **Verdict:** the "Can I switch today?" answer
-- **Rating:** Daily driver, Good for most jobs, Promising, or Too early to tell. Be cautiously optimistic: a few bad reports don't pull an app down
+- **Rating:** Daily driver, Good for most jobs, Promising, or Too early to tell
 
 Category intros and "Where to start" picks live in `SECTION_INTROS` in `src/lib/site.ts`.
 
