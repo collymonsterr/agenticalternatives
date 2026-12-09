@@ -4,7 +4,7 @@ import Shot from '../../components/Shot.astro';
 import Rating from '../../components/Rating.astro';
 import AppCard from '../../components/AppCard.astro';
 import { SITE, ESTABLISHED } from '../../lib/site';
-import { visibleApps, fmtDate, fmtNum, platformShort, sortApps, DATA_DATE, RATING_TEXT, appDescription, type App } from '../../lib/data';
+import { visibleApps, fmtDate, fmtNum, platformShort, sortApps, DATA_DATE, RATING_TEXT, appDescription, type App, PREVIEW } from '../../lib/data';
 
 export function getStaticPaths() {
   return visibleApps.map((a) => ({ params: { slug: a.slug }, props: { a } }));
@@ -58,6 +58,7 @@ const titleFor = () => {
     <nav class="crumbs mono" aria-label="Breadcrumb">
       {crumbs.slice(0, -1).map((c) => <><a href={c.url}>{c.name}</a> / </>)}<span aria-current="page">{a.name}</span>
     </nav>
+    {!a.published && !PREVIEW && <p class="mono muted small" style="margin:0 0 16px">Draft listing: this page is still being written up.</p>}
     <div class="top">
       <div>
         <p class="mono muted" style="margin:0 0 12px;display:flex;align-items:center;gap:10px">
