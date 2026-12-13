@@ -29,8 +29,8 @@
    "date": "2026-12-10"
   },
   "doop": {
-   "hash": "895ed6741687",
-   "date": "2026-12-11"
+   "hash": "904aee46c47a",
+   "date": "2026-12-13"
   },
   "open-design": {
    "hash": "2804f5166574",
@@ -49,12 +49,12 @@
    "date": "2026-12-12"
   },
   "gridcraft": {
-   "hash": "e1eb34f5b382",
-   "date": "2026-12-12"
+   "hash": "c7207e83ac6d",
+   "date": "2026-12-13"
   },
   "wordcraft": {
-   "hash": "2bffbd454e5d",
-   "date": "2026-12-12"
+   "hash": "6cbbd05d9540",
+   "date": "2026-12-13"
   },
   "thought-desk": {
    "hash": "9003935c20ea",
@@ -81,8 +81,8 @@
    "date": "2026-11-23"
   },
   "openreel-video": {
-   "hash": "56a918b42e7f",
-   "date": "2026-12-12"
+   "hash": "1394ac42fa5d",
+   "date": "2026-12-13"
   },
   "voicebox": {
    "hash": "d19558b79b77",
@@ -93,12 +93,12 @@
    "date": "2026-12-10"
   },
   "designcraft": {
-   "hash": "4908e7a284d0",
-   "date": "2026-12-12"
+   "hash": "19f2c93c734f",
+   "date": "2026-12-13"
   },
   "effectcraft": {
-   "hash": "8ff15c34db20",
-   "date": "2026-12-12"
+   "hash": "da9358fe55b6",
+   "date": "2026-12-13"
   },
   "vectorcraft": {
    "hash": "36a2404a5f26",
@@ -117,8 +117,8 @@
    "date": "2026-11-25"
   },
   "monize": {
-   "hash": "cbbcd5798068",
-   "date": "2026-12-12"
+   "hash": "dbc8da9e8191",
+   "date": "2026-12-13"
   },
   "openwork": {
    "hash": "e47dc87ac5c0",
@@ -173,12 +173,12 @@
    "date": "2026-11-22"
   },
   "waffler": {
-   "hash": "9b670c818e53",
-   "date": "2026-11-22"
+   "hash": "1595e0497c51",
+   "date": "2026-12-13"
   },
   "holzbar": {
-   "hash": "3f5de320492d",
-   "date": "2026-12-07"
+   "hash": "90c3c7dd6daa",
+   "date": "2026-12-13"
   },
   "oma-cast": {
    "hash": "494f7925a861",
@@ -201,8 +201,8 @@
    "date": "2026-11-30"
   },
   "anarlog": {
-   "hash": "a8db8c261c0e",
-   "date": "2026-12-12"
+   "hash": "cb2460ab618e",
+   "date": "2026-12-13"
   },
   "humla": {
    "hash": "77862a6681aa",
@@ -229,24 +229,24 @@
    "date": "2026-12-05"
   },
   "cadcraft": {
-   "hash": "9410eec47191",
-   "date": "2026-12-12"
+   "hash": "a72eef19d06a",
+   "date": "2026-12-13"
   },
   "materialcraft": {
-   "hash": "dfdc4761263e",
-   "date": "2026-12-11"
+   "hash": "2f1c5812c6ed",
+   "date": "2026-12-13"
   },
   "soloforge": {
    "hash": "20084225abe3",
    "date": "2026-12-07"
   },
   "soundcraft": {
-   "hash": "79c2d8a215df",
-   "date": "2026-12-12"
+   "hash": "2ee43285e4de",
+   "date": "2026-12-13"
   },
   "texturecraft": {
-   "hash": "d19ae2942ae4",
-   "date": "2026-12-12"
+   "hash": "c4a9c1a00b7e",
+   "date": "2026-12-13"
   },
   "vanilla-cookbook": {
    "hash": "c7cd46a2c0bf",
@@ -309,8 +309,8 @@
    "date": "2026-11-23"
   },
   "cap": {
-   "hash": "d86789d2f23e",
-   "date": "2026-11-23"
+   "hash": "25b94db681f7",
+   "date": "2026-12-13"
   },
   "capptivo": {
    "hash": "ccffc3ebbcbc",
@@ -329,8 +329,8 @@
    "date": "2026-12-12"
   },
   "snapzy": {
-   "hash": "5e3d75c0a1f5",
-   "date": "2026-12-12"
+   "hash": "0f643f11d92d",
+   "date": "2026-12-13"
   },
   "gnaegicut": {
    "hash": "ab3b77299f0d",
@@ -461,8 +461,8 @@
    "date": "2026-11-22"
   },
   "scarlet": {
-   "hash": "dacb90569f34",
-   "date": "2026-12-12"
+   "hash": "9f6426a4dbd9",
+   "date": "2026-12-13"
   }
  }
 }
