@@ -204,7 +204,8 @@ function load() {
       const slug = slugs[idx];
       const status = (clean(r['Status']) || 'To review') as App['status'];
       const published = status === 'Published' && clean(r['Publish']).toUpperCase() === 'TRUE';
-      const visible = PREVIEW ? status !== 'Excluded' && status !== 'To review' : published;
+      // Drafts stay on the live site (marked noindex) so people can still find them; only published apps go into Google.
+      const visible = PREVIEW ? status !== 'Excluded' && status !== 'To review' : published || status === 'Draft';
       const replacesText = clean(r['Replaces']);
       const rep = replacesText.toLowerCase();
       const ratingRaw = clean(r['Rating']) as RatingLabel;
@@ -277,7 +278,8 @@ function load() {
   for (const p of paid) {
     p.apps = sortApps(apps.filter((a) => a.visible && a.paid.includes(p)));
     p.rejected = apps.filter((a) => a.status === 'Excluded' && a.paid.includes(p));
-    p.indexable = !PREVIEW && p.apps.length >= 2 && p.apps.some((a) => a.rating);
+    const pub = p.apps.filter((a) => a.published);
+    p.indexable = !PREVIEW && pub.length >= 2 && pub.some((a) => a.rating);
     p.lastmod = p.apps.map((a) => a.lastmod).sort().pop() ?? '2026-11-22';
   }
   return { apps, paid };
