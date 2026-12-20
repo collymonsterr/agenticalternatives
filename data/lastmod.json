@@ -1,12 +1,12 @@
 {
  "apps": {
   "compositor": {
-   "hash": "9087e57cc598",
-   "date": "2026-12-17"
+   "hash": "850a0cab18ef",
+   "date": "2026-12-20"
   },
   "filmcraft": {
-   "hash": "b65f1b3369be",
-   "date": "2026-12-19"
+   "hash": "752766e01914",
+   "date": "2026-12-20"
   },
   "lightcraft": {
    "hash": "f32083e97e9b",
@@ -53,16 +53,16 @@
    "date": "2026-12-17"
   },
   "wordcraft": {
-   "hash": "213849fe7eec",
-   "date": "2026-12-19"
+   "hash": "fc20fd70c510",
+   "date": "2026-12-20"
   },
   "thought-desk": {
    "hash": "9003935c20ea",
    "date": "2026-12-12"
   },
   "capso": {
-   "hash": "f5be50bddf17",
-   "date": "2026-12-19"
+   "hash": "524c0e046ad1",
+   "date": "2026-12-20"
   },
   "openscreen": {
    "hash": "2f41f918cf7c",
@@ -89,12 +89,12 @@
    "date": "2026-12-11"
   },
   "anicraft": {
-   "hash": "c4de88b67e12",
-   "date": "2026-12-19"
+   "hash": "8c2454d9e781",
+   "date": "2026-12-20"
   },
   "designcraft": {
-   "hash": "ad8b98130fb5",
-   "date": "2026-12-18"
+   "hash": "5dfacb0e4224",
+   "date": "2026-12-20"
   },
   "effectcraft": {
    "hash": "d5b79dbdce47",
@@ -117,8 +117,8 @@
    "date": "2026-12-19"
   },
   "monize": {
-   "hash": "597ee5e7549e",
-   "date": "2026-12-19"
+   "hash": "fe389b8089b9",
+   "date": "2026-12-20"
   },
   "openwork": {
    "hash": "6fd5418f6852",
@@ -217,12 +217,12 @@
    "date": "2026-12-18"
   },
   "yogurt": {
-   "hash": "cf91ed4cd232",
-   "date": "2026-12-17"
+   "hash": "c3c8aeca1249",
+   "date": "2026-12-20"
   },
   "deckcraft": {
-   "hash": "ec3585161424",
-   "date": "2026-12-19"
+   "hash": "d0c9812bfbc5",
+   "date": "2026-12-20"
   },
   "mailcraft": {
    "hash": "66c0c7b8032e",
@@ -245,8 +245,8 @@
    "date": "2026-12-19"
   },
   "texturecraft": {
-   "hash": "5cca0738841e",
-   "date": "2026-12-19"
+   "hash": "1e6c04a57da0",
+   "date": "2026-12-20"
   },
   "vanilla-cookbook": {
    "hash": "e90c99ef28cc",
@@ -329,8 +329,8 @@
    "date": "2026-12-12"
   },
   "snapzy": {
-   "hash": "e1e4298f8971",
-   "date": "2026-12-17"
+   "hash": "4dba8d0a065f",
+   "date": "2026-12-20"
   },
   "gnaegicut": {
    "hash": "ab3b77299f0d",
@@ -349,8 +349,8 @@
    "date": "2026-11-23"
   },
   "voicestudio": {
-   "hash": "2ebbb1be0733",
-   "date": "2026-12-12"
+   "hash": "de0a66a7c18b",
+   "date": "2026-12-20"
   },
   "motioncraft": {
    "hash": "20b2c1741d8e",
@@ -461,8 +461,8 @@
    "date": "2026-11-22"
   },
   "scarlet": {
-   "hash": "0cd98c1ed6d1",
-   "date": "2026-12-19"
+   "hash": "5aff07db3ba3",
+   "date": "2026-12-20"
   }
  }
 }
