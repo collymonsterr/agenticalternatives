@@ -45,32 +45,32 @@
    "date": "2026-12-18"
   },
   "minutes": {
-   "hash": "7fe20e273525",
-   "date": "2026-12-19"
+   "hash": "8f353ae16e64",
+   "date": "2026-12-21"
   },
   "gridcraft": {
    "hash": "23b17dad9db5",
    "date": "2026-12-17"
   },
   "wordcraft": {
-   "hash": "fc20fd70c510",
-   "date": "2026-12-20"
+   "hash": "68e166a7ea39",
+   "date": "2026-12-21"
   },
   "thought-desk": {
    "hash": "9003935c20ea",
    "date": "2026-12-12"
   },
   "capso": {
-   "hash": "524c0e046ad1",
-   "date": "2026-12-20"
+   "hash": "59947d9d7ac4",
+   "date": "2026-12-21"
   },
   "openscreen": {
    "hash": "2f41f918cf7c",
    "date": "2026-12-16"
   },
   "screendrop": {
-   "hash": "8cecea849f84",
-   "date": "2026-12-09"
+   "hash": "a737227c00c9",
+   "date": "2026-12-21"
   },
   "concat": {
    "hash": "5fbe8a17b2f6",
@@ -97,8 +97,8 @@
    "date": "2026-12-20"
   },
   "effectcraft": {
-   "hash": "d5b79dbdce47",
-   "date": "2026-12-18"
+   "hash": "66ccfe5ca25b",
+   "date": "2026-12-21"
   },
   "vectorcraft": {
    "hash": "99819cd43681",
@@ -157,8 +157,8 @@
    "date": "2026-12-16"
   },
   "openpencil-zseven": {
-   "hash": "7e6bb1eac4ba",
-   "date": "2026-12-18"
+   "hash": "d75ba234bd34",
+   "date": "2026-12-21"
   },
   "fluidvoice": {
    "hash": "e75c930172c3",
@@ -221,8 +221,8 @@
    "date": "2026-12-20"
   },
   "deckcraft": {
-   "hash": "d0c9812bfbc5",
-   "date": "2026-12-20"
+   "hash": "00dbf356dea2",
+   "date": "2026-12-21"
   },
   "mailcraft": {
    "hash": "66c0c7b8032e",
@@ -461,8 +461,8 @@
    "date": "2026-11-22"
   },
   "scarlet": {
-   "hash": "5aff07db3ba3",
-   "date": "2026-12-20"
+   "hash": "1ae09740579a",
+   "date": "2026-12-21"
   }
  }
 }
