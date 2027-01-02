@@ -5,8 +5,8 @@
    "date": "2026-12-30"
   },
   "filmcraft": {
-   "hash": "87dba7d5fa58",
-   "date": "2027-01-01"
+   "hash": "59374f5e78e7",
+   "date": "2027-01-02"
   },
   "lightcraft": {
    "hash": "68ba191a4254",
@@ -37,8 +37,8 @@
    "date": "2027-01-01"
   },
   "handy": {
-   "hash": "da75aa538584",
-   "date": "2026-12-16"
+   "hash": "75986fca66f3",
+   "date": "2027-01-02"
   },
   "openwhispr": {
    "hash": "f170b14b3c06",
@@ -61,8 +61,8 @@
    "date": "2026-12-26"
   },
   "capso": {
-   "hash": "b1c16d3b7e5f",
-   "date": "2027-01-01"
+   "hash": "dc7591e4999c",
+   "date": "2027-01-02"
   },
   "openscreen": {
    "hash": "b743888aac6e",
@@ -113,8 +113,8 @@
    "date": "2027-01-01"
   },
   "instatic": {
-   "hash": "53178b77967d",
-   "date": "2026-12-30"
+   "hash": "1b834ddfa643",
+   "date": "2027-01-02"
   },
   "monize": {
    "hash": "c291b64d41a6",
@@ -177,8 +177,8 @@
    "date": "2026-12-28"
   },
   "holzbar": {
-   "hash": "0123143a3ec5",
-   "date": "2026-12-31"
+   "hash": "61bceac8372c",
+   "date": "2027-01-02"
   },
   "oma-cast": {
    "hash": "494f7925a861",
@@ -229,12 +229,12 @@
    "date": "2026-12-17"
   },
   "cadcraft": {
-   "hash": "334d673d86d7",
-   "date": "2027-01-01"
+   "hash": "a6f7793c0846",
+   "date": "2027-01-02"
   },
   "materialcraft": {
-   "hash": "0c5418a8399d",
-   "date": "2027-01-01"
+   "hash": "e276f668dcac",
+   "date": "2027-01-02"
   },
   "soloforge": {
    "hash": "20084225abe3",
@@ -253,8 +253,8 @@
    "date": "2026-12-14"
   },
   "diarum": {
-   "hash": "7f6373be21c4",
-   "date": "2027-01-01"
+   "hash": "76d3ac2097b8",
+   "date": "2027-01-02"
   },
   "gemtype": {
    "hash": "83d7b3a5dcdd",
@@ -329,8 +329,8 @@
    "date": "2026-12-12"
   },
   "snapzy": {
-   "hash": "f92456a8f919",
-   "date": "2027-01-01"
+   "hash": "a9be50f10e37",
+   "date": "2027-01-02"
   },
   "gnaegicut": {
    "hash": "ab3b77299f0d",
@@ -461,8 +461,8 @@
    "date": "2026-11-22"
   },
   "scarlet": {
-   "hash": "666b6f78cff6",
-   "date": "2027-01-01"
+   "hash": "0d118952f806",
+   "date": "2027-01-02"
   }
  }
 }
